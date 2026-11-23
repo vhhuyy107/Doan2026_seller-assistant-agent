@@ -1,0 +1,88 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes - Seller Assistant Agent
+|--------------------------------------------------------------------------
+| Khai báo các tuyến đường cho hệ thống.
+*/
+
+// ==========================================
+// 1. DÀNH CHO KHÁCH (CHƯA ĐĂNG NHẬP)
+// ==========================================
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
+
+// ==========================================
+// 2. DÀNH CHO NGƯỜI DÙNG ĐÃ ĐĂNG NHẬP (AUTH)
+// ==========================================
+Route::middleware('auth')->group(function () {
+    // Đăng xuất
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Điều hướng thông minh sau khi đăng nhập:
+    // Admin được đưa vào Dashboard, Employee được đưa vào Quản lý Sản phẩm
+    Route::get('/home', function () {
+        if (auth()->user()->isAdmin()) {
+            return redirect()->route('dashboard');
+        }
+        return redirect()->route('products.index');
+    })->name('home');
+
+    // ------------------------------------------
+    // CÁC MODULE DÀNH CHO CẢ ADMIN & EMPLOYEE
+    // ------------------------------------------
+    Route::middleware('role:admin,employee')->group(function () {
+        // Quản lý Sản phẩm
+        Route::get('/products', function () {
+            return view('products');
+        })->name('products.index');
+
+        // Quản lý Đánh giá
+        Route::get('/reviews', function () {
+            return view('reviews');
+        })->name('reviews.index');
+
+        // Route test phân quyền nhân sự
+        Route::get('/staff/test', function () {
+            return '<h3>Khu vực Nhân sự (GET /staff/test): Truy cập hợp lệ!</h3><p><a href="' . route('home') . '">Về trang chính</a></p>';
+        })->name('staff.test');
+    });
+
+    // ------------------------------------------
+    // CÁC MODULE DÀNH RIÊNG CHO ADMIN
+    // ------------------------------------------
+    Route::middleware('role:admin')->group(function () {
+        // Bảng điều khiển (Dashboard)
+        Route::get('/dashboard', function () {
+            return view('dashboard');
+        })->name('dashboard');
+
+        // Quản lý Danh mục
+        Route::get('/categories', function () {
+            return view('categories');
+        })->name('categories.index');
+
+        // AI Đề xuất giá & Khuyến mãi
+        Route::get('/pricing-suggestions', function () {
+            return view('pricing');
+        })->name('pricing.index');
+
+        // Route test phân quyền admin
+        Route::get('/admin/test', function () {
+            return '<h3>Khu vực Admin (GET /admin/test): Truy cập hợp lệ!</h3><p><a href="' . route('home') . '">Về trang chính</a></p>';
+        })->name('admin.test');
+    });
+});
+
+// ==========================================
+// 3. ROUTE MẶC ĐỊNH
+// ==========================================
+Route::get('/', function () {
+    return redirect()->route('home');
+});

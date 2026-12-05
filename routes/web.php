@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,10 +40,8 @@ Route::middleware('auth')->group(function () {
     // CÁC MODULE DÀNH CHO CẢ ADMIN & EMPLOYEE
     // ------------------------------------------
     Route::middleware('role:admin,employee')->group(function () {
-        // Quản lý Sản phẩm
-        Route::get('/products', function () {
-            return view('products');
-        })->name('products.index');
+        // Quản lý Sản phẩm (CRUD - Admin & Employee)
+        Route::resource('products', ProductController::class);
 
         // Quản lý Đánh giá
         Route::get('/reviews', function () {
@@ -63,10 +63,9 @@ Route::middleware('auth')->group(function () {
             return view('dashboard');
         })->name('dashboard');
 
-        // Quản lý Danh mục
-        Route::get('/categories', function () {
-            return view('categories');
-        })->name('categories.index');
+        // Quản lý Danh mục (CRUD - chỉ dành cho Admin)
+        Route::resource('categories', CategoryController::class)
+            ->except(['show']);
 
         // AI Đề xuất giá & Khuyến mãi
         Route::get('/pricing-suggestions', function () {

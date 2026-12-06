@@ -37,6 +37,14 @@
             </div>
         @endif
 
+        <!-- Thông báo lỗi phiên đăng nhập (VD: tài khoản bị khóa) -->
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show py-2 small" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         <!-- Form Đăng nhập -->
         <form method="POST" action="{{ route('login') }}" novalidate>
             @csrf

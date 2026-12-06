@@ -20,9 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
             users: '/home'
         );
 
-        // Đăng ký alias middleware "role" theo chuẩn Laravel 11
+        // Đăng ký alias middleware "role" và "active"
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'active' => \App\Http\Middleware\ActiveUserMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

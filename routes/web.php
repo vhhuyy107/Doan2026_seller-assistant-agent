@@ -13,6 +13,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 // ==========================================
+// 0. TRANG CỬA HÀNG CÔNG KHAI (TẠM THỜI)
+// ==========================================
+Route::get('/shop', function () {
+    return view('shop.index');
+})->name('shop.index');
+
+// ==========================================
 // 1. DÀNH CHO KHÁCH (CHƯA ĐĂNG NHẬP)
 // ==========================================
 Route::middleware('guest')->group(function () {
@@ -21,19 +28,29 @@ Route::middleware('guest')->group(function () {
 });
 
 // ==========================================
-// 2. DÀNH CHO NGƯỜI DÙNG ĐÃ ĐĂNG NHẬP (AUTH)
+// 2. DÀNH CHO NGƯỜI DÙNG ĐÃ ĐĂNG NHẬP (AUTH + ACTIVE)
 // ==========================================
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'active'])->group(function () {
     // Đăng xuất
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Điều hướng thông minh sau khi đăng nhập:
-    // Admin được đưa vào Dashboard, Employee được đưa vào Quản lý Sản phẩm
+    // Điều hướng thông minh sau khi đăng nhập theo vai trò
     Route::get('/home', function () {
-        if (auth()->user()->isAdmin()) {
+        $user = auth()->user();
+
+        if ($user->isAdmin()) {
             return redirect()->route('dashboard');
         }
-        return redirect()->route('products.index');
+
+        if ($user->isEmployee()) {
+            return redirect()->route('products.index');
+        }
+
+        if ($user->isCustomer()) {
+            return redirect()->route('shop.index');
+        }
+
+        abort(403, 'Vai trò tài khoản không hợp lệ.');
     })->name('home');
 
     // ------------------------------------------

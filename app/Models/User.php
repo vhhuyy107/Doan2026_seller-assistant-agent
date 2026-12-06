@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 
 // Khai báo các cột được phép gán dữ liệu hàng loạt (mass assignment).
 // Nếu không có 'role' ở đây, lệnh User::create(['role' => 'admin']) sẽ bị bỏ qua.
-#[Fillable(['name', 'email', 'password', 'role'])]
+#[Fillable(['name', 'email', 'password', 'role', 'phone'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -31,6 +31,7 @@ class User extends Authenticatable
             // Cast 'hashed' tự động hash password khi gán vào model.
             // Nhờ đó password không bao giờ được lưu dưới dạng plaintext.
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -48,5 +49,13 @@ class User extends Authenticatable
     public function isEmployee(): bool
     {
         return $this->role === 'employee';
+    }
+
+    /**
+     * Kiểm tra người dùng có phải là Customer hay không.
+     */
+    public function isCustomer(): bool
+    {
+        return $this->role === 'customer';
     }
 }

@@ -37,6 +37,9 @@
                     </button>
                 </form>
             @else
+                <a href="{{ route('register') }}" class="btn btn-outline-primary btn-sm">
+                    Đăng ký
+                </a>
                 <a href="{{ route('login') }}" class="btn btn-primary btn-sm">
                     Đăng nhập
                 </a>
@@ -61,9 +64,14 @@
                             Đang đăng nhập với tài khoản: <strong>{{ auth()->user()->name }}</strong>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-primary">
-                            Đăng nhập tài khoản
-                        </a>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="{{ route('login') }}" class="btn btn-primary">
+                                Đăng nhập tài khoản
+                            </a>
+                            <a href="{{ route('register') }}" class="btn btn-outline-primary">
+                                Đăng ký
+                            </a>
+                        </div>
                     @endauth
                 </div>
             </div>

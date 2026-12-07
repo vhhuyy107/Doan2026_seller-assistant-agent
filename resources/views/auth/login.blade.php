@@ -97,6 +97,11 @@
             </div>
         </form>
 
+        <div class="text-center small text-muted mt-3">
+            Chưa có tài khoản?
+            <a href="{{ route('register') }}" class="text-decoration-none fw-semibold">Đăng ký</a>
+        </div>
+
         <!-- Khối hiển thị thông tin tài khoản demo tiện lợi khi test -->
         <div class="mt-4 pt-3 border-top text-center text-muted small">
             <p class="fw-semibold mb-1">Tài khoản demo sẵn có:</p>

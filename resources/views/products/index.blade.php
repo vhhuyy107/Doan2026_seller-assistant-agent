@@ -53,6 +53,7 @@
                             <th>Tên sản phẩm</th>
                             <th>Danh mục</th>
                             <th>Giá bán</th>
+                            <th style="width:140px;">Tồn kho</th>
                             <th style="width:160px;">Trạng thái</th>
                             <th style="width:140px;" class="text-center">Thao tác</th>
                         </tr>
@@ -80,6 +81,14 @@
                                 </td>
                                 <td class="fw-semibold text-success">
                                     {{ number_format($product->price, 0, ',', '.') }}₫
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">{{ number_format($product->stock_quantity, 0, ',', '.') }}</div>
+                                    @if($product->isInStock())
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">Còn hàng</span>
+                                    @else
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Hết hàng</span>
+                                    @endif
                                 </td>
                                 <td>
                                     @if($product->status === 'active')

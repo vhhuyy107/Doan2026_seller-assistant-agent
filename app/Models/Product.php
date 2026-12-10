@@ -14,9 +14,25 @@ class Product extends Model
         'description',
         'price',
         'cost_price',
+        'stock_quantity',
         'image',
         'status',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'stock_quantity' => 'integer',
+        ];
+    }
+
+    /**
+     * Kiểm tra sản phẩm còn hàng trong kho hay không.
+     */
+    public function isInStock(): bool
+    {
+        return $this->stock_quantity > 0;
+    }
 
     /**
      * Lấy URL đầy đủ của hình ảnh sản phẩm.

@@ -37,13 +37,14 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'        => ['required', 'string', 'max:255'],
-            'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'price'       => ['required', 'numeric', 'min:0'],
-            'cost_price'  => ['nullable', 'numeric', 'min:0'],
-            'description' => ['nullable', 'string', 'max:5000'],
-            'image'       => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'status'      => ['required', Rule::in(['active', 'inactive'])],
+            'name'           => ['required', 'string', 'max:255'],
+            'category_id'    => ['required', 'integer', 'exists:categories,id'],
+            'price'          => ['required', 'numeric', 'min:0'],
+            'cost_price'     => ['nullable', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer', 'min:0', 'max:2147483647'],
+            'description'    => ['nullable', 'string', 'max:5000'],
+            'image'          => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'status'         => ['required', Rule::in(['active', 'inactive'])],
         ], $this->validationMessages());
 
         // Slug tự động, duy nhất
@@ -92,13 +93,14 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $validated = $request->validate([
-            'name'        => ['required', 'string', 'max:255'],
-            'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'price'       => ['required', 'numeric', 'min:0'],
-            'cost_price'  => ['nullable', 'numeric', 'min:0'],
-            'description' => ['nullable', 'string', 'max:5000'],
-            'image'       => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'status'      => ['required', Rule::in(['active', 'inactive'])],
+            'name'           => ['required', 'string', 'max:255'],
+            'category_id'    => ['required', 'integer', 'exists:categories,id'],
+            'price'          => ['required', 'numeric', 'min:0'],
+            'cost_price'     => ['nullable', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer', 'min:0', 'max:2147483647'],
+            'description'    => ['nullable', 'string', 'max:5000'],
+            'image'          => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'status'         => ['required', Rule::in(['active', 'inactive'])],
         ], $this->validationMessages());
 
         // Cập nhật slug chỉ khi tên thay đổi
@@ -190,8 +192,12 @@ class ProductController extends Controller
             'price.required'       => 'Giá bán không được để trống.',
             'price.numeric'        => 'Giá bán phải là số.',
             'price.min'            => 'Giá bán không được âm.',
-            'cost_price.numeric'   => 'Giá vốn phải là số.',
-            'cost_price.min'       => 'Giá vốn không được âm.',
+            'cost_price.numeric'      => 'Giá vốn phải là số.',
+            'cost_price.min'          => 'Giá vốn không được âm.',
+            'stock_quantity.required' => 'Số lượng tồn kho không được để trống.',
+            'stock_quantity.integer'  => 'Số lượng tồn kho phải là số nguyên.',
+            'stock_quantity.min'      => 'Số lượng tồn kho không được âm.',
+            'stock_quantity.max'      => 'Số lượng tồn kho không được vượt quá 2.147.483.647.',
             'image.image'          => 'File tải lên phải là hình ảnh.',
             'image.mimes'          => 'Ảnh chỉ chấp nhận định dạng: JPG, JPEG, PNG, WEBP.',
             'image.max'            => 'Dung lượng ảnh tối đa 2MB.',

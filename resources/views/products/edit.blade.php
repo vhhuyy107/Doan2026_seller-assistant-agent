@@ -112,6 +112,21 @@
                             @enderror
                         </div>
 
+                        {{-- Số lượng tồn kho --}}
+                        <div class="col-12 col-md-6">
+                            <label for="stock_quantity" class="form-label fw-semibold">
+                                Số lượng tồn kho <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" id="stock_quantity" name="stock_quantity"
+                                   class="form-control @error('stock_quantity') is-invalid @enderror"
+                                   value="{{ is_array(old('stock_quantity')) ? $product->stock_quantity : old('stock_quantity', $product->stock_quantity) }}"
+                                   min="0" step="1" max="2147483647">
+                            @error('stock_quantity')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Nhập số nguyên không âm (0 = hết hàng). Trạng thái kinh doanh được quản lý độc lập.</div>
+                        </div>
+
                         {{-- Ảnh hiện tại + upload mới --}}
                         <div class="col-12">
                             <label class="form-label fw-semibold">Hình ảnh sản phẩm</label>

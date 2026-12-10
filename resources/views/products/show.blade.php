@@ -87,6 +87,16 @@
                         @endif
                     </dd>
 
+                    <dt class="col-sm-4 text-muted fw-normal">Tồn kho</dt>
+                    <dd class="col-sm-8 d-flex align-items-center gap-2">
+                        <span class="fw-semibold">{{ number_format($product->stock_quantity, 0, ',', '.') }}</span>
+                        @if($product->isInStock())
+                            <span class="badge bg-success-subtle text-success border border-success-subtle">Còn hàng</span>
+                        @else
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Hết hàng</span>
+                        @endif
+                    </dd>
+
                     <dt class="col-sm-4 text-muted fw-normal">Slug</dt>
                     <dd class="col-sm-8"><code>{{ $product->slug }}</code></dd>
 

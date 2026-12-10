@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\SpecificationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,6 +65,10 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::middleware('role:admin,employee')->group(function () {
         // Quản lý Sản phẩm (CRUD - Admin & Employee)
         Route::resource('products', ProductController::class);
+
+        // Quản lý Thông số kỹ thuật lồng theo sản phẩm (Admin & Employee)
+        Route::resource('products.specifications', SpecificationController::class)
+            ->only(['create', 'store', 'edit', 'update', 'destroy']);
 
         // Quản lý Đánh giá
         Route::get('/reviews', function () {

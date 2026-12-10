@@ -14,6 +14,24 @@
     </a>
 </div>
 
+{{-- Thông báo thành công --}}
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+        <span>{{ session('success') }}</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+@endif
+
+{{-- Thông báo lỗi --}}
+@if(session('error'))
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+        <span>{{ session('error') }}</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+@endif
+
 <div class="row g-4">
     {{-- Ảnh sản phẩm --}}
     <div class="col-12 col-md-4 col-lg-3">
@@ -95,4 +113,104 @@
         </div>
     </div>
 </div>
+
+{{-- Khu vực Thông số kỹ thuật --}}
+<div class="card shadow-sm border-0 mt-4">
+    <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-cpu text-primary me-2"></i>Thông số kỹ thuật
+            </h5>
+        </div>
+        <a href="{{ route('products.specifications.create', $product) }}" class="btn btn-primary btn-sm d-flex align-items-center gap-1">
+            <i class="bi bi-plus-circle"></i>
+            <span>Thêm thông số</span>
+        </a>
+    </div>
+    <div class="card-body p-0">
+        @if($product->specifications->isEmpty())
+            <div class="text-center py-4 text-muted">
+                <i class="bi bi-list-ul fs-2 d-block mb-2 opacity-50"></i>
+                <p class="mb-0 small">Chưa có thông số kỹ thuật nào cho sản phẩm này.</p>
+            </div>
+        @else
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tên thông số</th>
+                            <th>Giá trị</th>
+                            <th style="width: 140px;" class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($product->specifications as $spec)
+                            <tr>
+                                <td class="fw-semibold">{{ $spec->key }}</td>
+                                <td>{{ $spec->value }}</td>
+                                <td class="text-center">
+                                    <a href="{{ route('products.specifications.edit', [$product, $spec]) }}"
+                                       class="btn btn-outline-primary btn-sm"
+                                       title="Sửa">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm"
+                                            title="Xóa"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalXoaThongSo"
+                                            data-key="{{ $spec->key }}"
+                                            data-action="{{ route('products.specifications.destroy', [$product, $spec]) }}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
+</div>
+
+{{-- Modal xác nhận xóa thông số --}}
+<div class="modal fade" id="modalXoaThongSo" tabindex="-1" aria-labelledby="modalXoaThongSoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-danger" id="modalXoaThongSoLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Xác nhận xóa thông số
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    Bạn có chắc muốn xóa thông số
+                    <strong id="tenThongSo" class="text-danger"></strong>?
+                </p>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <form id="formXoaThongSo" method="POST" action="">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Xóa thông số
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+    document.getElementById('modalXoaThongSo').addEventListener('show.bs.modal', function (event) {
+        const btn = event.relatedTarget;
+        document.getElementById('tenThongSo').textContent = btn.getAttribute('data-key');
+        document.getElementById('formXoaThongSo').action = btn.getAttribute('data-action');
+    });
+</script>
+@endpush

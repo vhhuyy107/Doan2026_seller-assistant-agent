@@ -68,7 +68,10 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        $product->load('category');
+        $product->load([
+            'category',
+            'specifications' => fn ($query) => $query->orderBy('id'),
+        ]);
 
         return view('products.show', compact('product'));
     }

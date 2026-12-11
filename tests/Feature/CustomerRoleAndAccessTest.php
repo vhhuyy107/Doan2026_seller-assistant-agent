@@ -191,7 +191,7 @@ class CustomerRoleAndAccessTest extends TestCase
     {
         $this->get('/shop')
             ->assertStatus(200)
-            ->assertSee('Seller Assistant Agent')
+            ->assertSee('DIGIZONE')
             ->assertSee('Chào mừng đến cửa hàng')
             ->assertSee('Đăng nhập');
 

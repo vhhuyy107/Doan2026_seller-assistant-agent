@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký - Seller Assistant Agent</title>
+    <title>Đăng ký - DIGIZONE</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/branding/digizone-favicon.png') }}">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -25,8 +26,12 @@
     <div class="card-body">
         <!-- Logo / Tiêu đề -->
         <div class="text-center mb-4">
-            <h4 class="fw-bold text-primary mb-1">Seller Assistant Agent</h4>
-            <p class="text-muted small">Đăng ký tài khoản khách hàng</p>
+            <a href="{{ route('shop.index') }}" class="d-inline-block mb-2" aria-label="DIGIZONE">
+                <img src="{{ asset('images/branding/digizone-logo-full.png') }}"
+                     alt="DIGIZONE — TECH MADE SIMPLE"
+                     style="height: 46px; width: auto; max-width: 100%;">
+            </a>
+            <p class="text-muted small mb-0">Đăng ký tài khoản khách hàng</p>
         </div>
 
         <!-- Form Đăng ký -->

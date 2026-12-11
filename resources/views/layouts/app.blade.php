@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Quản trị') - Seller Assistant Agent</title>
+    <title>@yield('title', 'Quản trị') - DIGIZONE</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/branding/digizone-favicon.png') }}">
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons CDN -->
@@ -146,8 +147,10 @@
 <!-- 1. SIDEBAR TRÊN MÀN HÌNH LỚN (DESKTOP) -->
 <aside class="app-sidebar">
     <a href="{{ route('home') }}" class="sidebar-brand">
-        <i class="bi bi-robot text-primary fs-4 me-2"></i>
-        <span>Seller Assistant</span>
+        <span class="bg-white rounded-2 d-inline-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; padding: 3px;">
+            <img src="{{ asset('images/branding/digizone-favicon.png') }}" alt="DIGIZONE" style="width: 100%; height: 100%; object-fit: contain;">
+        </span>
+        <span class="tracking-wide">DIGIZONE</span>
     </a>
 
     <div class="sidebar-nav">
@@ -195,8 +198,10 @@
 <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel" style="width: 270px; background-color: var(--sidebar-bg) !important;">
     <div class="offcanvas-header border-bottom border-secondary">
         <h5 class="offcanvas-title d-flex align-items-center" id="mobileSidebarLabel">
-            <i class="bi bi-robot text-primary fs-4 me-2"></i>
-            <span class="fw-bold">Seller Assistant</span>
+            <span class="bg-white rounded-2 d-inline-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; padding: 3px;">
+                <img src="{{ asset('images/branding/digizone-favicon.png') }}" alt="DIGIZONE" style="width: 100%; height: 100%; object-fit: contain;">
+            </span>
+            <span class="fw-bold">DIGIZONE</span>
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
@@ -280,7 +285,7 @@
 
     <!-- Footer -->
     <footer class="app-footer text-center">
-        <span>&copy; 2026 <strong>Seller Assistant Agent</strong> - Hệ thống quản lý thiết bị công nghệ & phụ kiện tích hợp AI</span>
+        <span>&copy; 2026 <strong>DIGIZONE</strong> - Hệ thống quản lý thiết bị công nghệ &amp; phụ kiện tích hợp AI</span>
     </footer>
 </div>
 

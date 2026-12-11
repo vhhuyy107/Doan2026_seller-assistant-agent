@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ tạm thời - Seller Assistant Agent</title>
+    <title>Trang chủ tạm thời - DIGIZONE</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/branding/digizone-favicon.png') }}">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -25,7 +26,7 @@
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
             <div>
-                <h4 class="fw-bold text-primary mb-1">Seller Assistant Agent</h4>
+                <h4 class="fw-bold text-primary mb-1">DIGIZONE</h4>
                 <span class="badge bg-success">Đã xác thực phiên đăng nhập</span>
             </div>
             <!-- Form Đăng xuất -->

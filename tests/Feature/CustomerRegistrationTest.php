@@ -40,7 +40,7 @@ class CustomerRegistrationTest extends TestCase
         $response = $this->get('/register');
 
         $response->assertStatus(200)
-            ->assertSee('Seller Assistant Agent')
+            ->assertSee('DIGIZONE')
             ->assertSee('Đăng ký')
             ->assertSee('Đã có tài khoản?');
     }

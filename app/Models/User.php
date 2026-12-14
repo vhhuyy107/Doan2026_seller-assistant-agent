@@ -58,4 +58,12 @@ class User extends Authenticatable
     {
         return $this->role === 'customer';
     }
+
+    /**
+     * Danh sách địa chỉ giao hàng của khách hàng.
+     */
+    public function addresses()
+    {
+        return $this->hasMany(Address::class);
+    }
 }

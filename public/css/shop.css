@@ -1459,3 +1459,121 @@ html {
     border-color: var(--dz-border);
     color: var(--dz-text-muted);
 }
+
+/* =========================================================
+   T12 — Customer Account Profile & Shipping Addresses
+   ========================================================= */
+
+.dz-user-dropdown-toggle {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dz-user-dropdown-toggle:hover {
+    border-color: var(--dz-primary);
+    background-color: var(--dz-surface);
+}
+
+.dz-account-dropdown {
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-md);
+    padding: 0.4rem;
+    font-size: 0.875rem;
+    min-width: 210px;
+}
+
+.dz-account-dropdown .dropdown-item {
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    color: var(--dz-text);
+}
+
+.dz-account-dropdown .dropdown-item:hover {
+    background-color: var(--dz-primary-soft);
+    color: var(--dz-on-primary-soft);
+}
+
+.dz-account-sidebar {
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 0.85rem;
+}
+
+.dz-account-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--dz-radius-sm);
+    color: var(--dz-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 0;
+    background: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dz-account-nav-link:hover:not(.is-disabled) {
+    background-color: var(--dz-surface);
+    color: var(--dz-primary);
+}
+
+.dz-account-nav-link.is-active {
+    background-color: var(--dz-primary-soft);
+    color: var(--dz-on-primary-soft);
+    font-weight: 600;
+}
+
+.dz-account-nav-link.is-disabled {
+    color: var(--dz-text-muted);
+    cursor: not-allowed;
+    opacity: 0.78;
+}
+
+.dz-account-logout-btn:hover {
+    background-color: var(--dz-error-bg) !important;
+    color: var(--dz-error-text) !important;
+}
+
+.dz-account-title {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--dz-text);
+}
+
+.dz-account-input {
+    border-color: var(--dz-border);
+    border-radius: var(--dz-radius-sm);
+    font-size: 0.92rem;
+    padding: 0.55rem 0.85rem;
+}
+
+.dz-account-input:focus {
+    border-color: var(--dz-primary);
+    box-shadow: 0 0 0 3px rgba(0, 125, 138, 0.14);
+}
+
+.dz-input-readonly {
+    background-color: var(--dz-surface-secondary) !important;
+    color: var(--dz-text-muted) !important;
+}
+
+.dz-address-card {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 1.15rem 1.25rem;
+}
+
+.dz-address-name,
+.dz-address-text {
+    word-break: break-word;
+}
+
+.dz-btn-sm-account {
+    padding: 0.38rem 0.75rem;
+    font-size: 0.82rem;
+}

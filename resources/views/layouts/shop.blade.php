@@ -103,10 +103,35 @@
                                 </a>
                             @endif
 
-                            <span class="dz-user-pill" title="{{ auth()->user()->name }}">
-                                <i class="bi bi-person-circle"></i>
-                                <span class="dz-truncate ts-truncate">{{ auth()->user()->name }}</span>
-                            </span>
+                            @if(auth()->user()->isCustomer())
+                                <div class="dropdown">
+                                    <button type="button"
+                                            class="dz-user-pill dz-user-dropdown-toggle dropdown-toggle"
+                                            data-bs-toggle="dropdown"
+                                            aria-expanded="false"
+                                            title="{{ auth()->user()->name }}">
+                                        <i class="bi bi-person-circle"></i>
+                                        <span class="dz-truncate ts-truncate">{{ auth()->user()->name }}</span>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end dz-account-dropdown">
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('account.profile.edit') }}">
+                                                <i class="bi bi-person me-2"></i>Thông tin cá nhân
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('account.addresses.index') }}">
+                                                <i class="bi bi-geo-alt me-2"></i>Địa chỉ giao hàng
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            @else
+                                <span class="dz-user-pill" title="{{ auth()->user()->name }}">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span class="dz-truncate ts-truncate">{{ auth()->user()->name }}</span>
+                                </span>
+                            @endif
 
                             <form method="POST" action="{{ route('logout') }}" class="m-0">
                                 @csrf
@@ -239,6 +264,15 @@
                         <a href="{{ route('products.index') }}" class="dz-btn-primary w-100">
                             <i class="bi bi-box-seam"></i>
                             <span>Quản lý sản phẩm</span>
+                        </a>
+                    @elseif(auth()->user()->isCustomer())
+                        <a href="{{ route('account.profile.edit') }}"
+                           class="dz-offcanvas-link {{ request()->routeIs('account.profile.*') ? 'is-active' : '' }}">
+                            <span><i class="bi bi-person me-2"></i>Thông tin cá nhân</span>
+                        </a>
+                        <a href="{{ route('account.addresses.index') }}"
+                           class="dz-offcanvas-link {{ request()->routeIs('account.addresses.*') ? 'is-active' : '' }}">
+                            <span><i class="bi bi-geo-alt me-2"></i>Địa chỉ giao hàng</span>
                         </a>
                     @endif
 

@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CustomerAddressController;
+use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ShopController;
@@ -59,6 +61,21 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         abort(403, 'Vai trò tài khoản không hợp lệ.');
     })->name('home');
+
+    // ------------------------------------------
+    // CÁC MODULE DÀNH RIÊNG CHO CUSTOMER (TÀI KHOẢN & SỔ ĐỊA CHỈ)
+    // ------------------------------------------
+    Route::middleware('role:customer')->prefix('account')->name('account.')->group(function () {
+        Route::get('/profile', [CustomerProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [CustomerProfileController::class, 'update'])->name('profile.update');
+
+        Route::get('/addresses', [CustomerAddressController::class, 'index'])->name('addresses.index');
+        Route::post('/addresses', [CustomerAddressController::class, 'store'])->name('addresses.store');
+        Route::get('/addresses/{address}/edit', [CustomerAddressController::class, 'edit'])->name('addresses.edit');
+        Route::put('/addresses/{address}', [CustomerAddressController::class, 'update'])->name('addresses.update');
+        Route::delete('/addresses/{address}', [CustomerAddressController::class, 'destroy'])->name('addresses.destroy');
+        Route::patch('/addresses/{address}/default', [CustomerAddressController::class, 'setDefault'])->name('addresses.default');
+    });
 
     // ------------------------------------------
     // CÁC MODULE DÀNH CHO CẢ ADMIN & EMPLOYEE

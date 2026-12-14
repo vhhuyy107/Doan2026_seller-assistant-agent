@@ -177,6 +177,25 @@ class ShopLayoutTest extends TestCase
         $this->assertStringContainsString(route('logout'), $html);
     }
 
+    public function test_offcanvas_header_has_no_navigation_link_and_close_button_is_safe(): void
+    {
+        $html = $this->get(route('shop.index'))->assertStatus(200)->getContent();
+
+        // Tách phần header của Offcanvas
+        $this->assertSame(1, preg_match('/<div class="offcanvas-header.*?<\/div>/s', $html, $m));
+        $header = $m[0];
+
+        // Header Offcanvas không chứa thẻ <a> (tránh click xuyên khi panel đang trượt)
+        $this->assertStringNotContainsString('<a ', $header);
+        $this->assertStringContainsString('id="shopMobileNavLabel"', $header);
+
+        // Nút đóng đúng cơ chế Bootstrap
+        $this->assertMatchesRegularExpression('/<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng menu">/u', $header);
+
+        // Liên kết Trang chủ trong menu Offcanvas vẫn còn
+        $this->assertStringContainsString('dz-offcanvas-link', $html);
+    }
+
     public function test_shop_layout_renders_flash_messages(): void
     {
         $this->withSession(['success' => 'Thông báo thành công test'])

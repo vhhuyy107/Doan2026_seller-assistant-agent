@@ -167,11 +167,13 @@
          id="shopMobileNav"
          aria-labelledby="shopMobileNavLabel">
         <div class="offcanvas-header border-bottom">
-            <a href="{{ route('shop.index') }}" class="dz-brand" id="shopMobileNavLabel" aria-label="DIGIZONE">
+            {{-- Logo trong Offcanvas chỉ là nhãn nhận diện (không phải liên kết) để click rơi trúng vùng này
+                 khi panel đang trượt không điều hướng ngoài ý muốn. Liên kết "Trang chủ" vẫn có trong menu bên dưới. --}}
+            <span class="dz-brand" id="shopMobileNavLabel">
                 <img src="{{ asset('images/branding/digizone-logo-horizontal.png') }}"
                      alt="DIGIZONE"
                      class="dz-brand-img-mobile">
-            </a>
+            </span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng menu"></button>
         </div>
 

@@ -132,9 +132,11 @@ class ShopHomepageTest extends TestCase
             ->assertSee('MacBook Air M3')
             ->assertSee('26.990.000 ₫')
             ->assertSee('Còn hàng')
+            ->assertSee(route('shop.products.show', 'macbook-air-m3'), false)
             ->assertSee('Dell XPS 13 Het Hang')
             ->assertSee('34.990.000 ₫')
             ->assertSee('Hết hàng')
+            ->assertSee(route('shop.products.show', 'dell-xps-13-het-hang'), false)
             ->assertDontSee('San Pham Ngung Kinh Doanh');
     }
 

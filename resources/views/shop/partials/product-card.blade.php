@@ -2,12 +2,15 @@
     $inStock = $product->isInStock();
     $imageUrl = $product->image_url;
     $specs = $product->specifications->take(2);
+    $detailUrl = route('shop.products.show', $product->slug);
 @endphp
 
 <article class="dz-product-card h-100 d-flex flex-column justify-content-between">
     <div class="d-flex flex-column gap-2">
         <!-- Ảnh sản phẩm tỷ lệ 1:1 -->
-        <div class="dz-product-thumb {{ $inStock ? '' : 'is-out-of-stock' }}">
+        <a href="{{ $detailUrl }}"
+           class="dz-product-thumb dz-product-thumb-link {{ $inStock ? '' : 'is-out-of-stock' }}"
+           aria-label="Xem chi tiết {{ $product->name }}">
             @if($imageUrl)
                 <img src="{{ $imageUrl }}"
                      alt="{{ $product->name }}"
@@ -19,7 +22,7 @@
                     <span>Chưa có ảnh</span>
                 </div>
             @endif
-        </div>
+        </a>
 
         <!-- Trạng thái tồn kho -->
         <div class="pt-1">
@@ -32,7 +35,9 @@
 
         <!-- Tên sản phẩm -->
         <h3 class="dz-product-name mb-0" title="{{ $product->name }}">
-            {{ $product->name }}
+            <a href="{{ $detailUrl }}" class="dz-product-name-link">
+                {{ $product->name }}
+            </a>
         </h3>
 
         <!-- Thông số kỹ thuật tóm tắt hoặc fallback -->
@@ -60,12 +65,10 @@
         </div>
 
         <div class="d-flex align-items-center gap-2">
-            <button type="button"
-                    class="dz-btn-secondary dz-card-detail-btn flex-grow-1"
-                    disabled
-                    title="Trang chi tiết sản phẩm sẽ triển khai ở giai đoạn tiếp theo">
+            <a href="{{ $detailUrl }}"
+               class="dz-btn-secondary dz-card-detail-btn flex-grow-1">
                 Xem chi tiết
-            </button>
+            </a>
 
             <button type="button"
                     class="dz-card-cart-btn {{ $inStock ? '' : 'is-out-of-stock' }}"

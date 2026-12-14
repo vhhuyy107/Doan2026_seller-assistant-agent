@@ -936,3 +936,295 @@ html {
     opacity: 0.85;
     cursor: not-allowed;
 }
+
+/* =========================================================
+   T10 — Product Detail Page & Clickable Product Card Links
+   ========================================================= */
+
+.dz-product-thumb-link {
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+}
+
+.dz-product-thumb-link:hover {
+    border-color: var(--dz-primary);
+}
+
+.dz-product-name-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.dz-product-name-link:hover {
+    color: var(--dz-primary);
+}
+
+/* ---------- Breadcrumb ---------- */
+.dz-breadcrumb {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--dz-text-muted);
+}
+
+.dz-breadcrumb-link {
+    color: var(--dz-text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.dz-breadcrumb-link:hover {
+    color: var(--dz-primary);
+}
+
+.dz-breadcrumb-sep {
+    color: var(--dz-border-strong);
+    user-select: none;
+}
+
+.dz-breadcrumb-current {
+    color: var(--dz-text);
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* ---------- Detail Hero ---------- */
+.dz-detail-image-frame {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: var(--dz-radius-lg);
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dz-detail-image-frame.is-out-of-stock {
+    opacity: 0.78;
+}
+
+.dz-detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dz-detail-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: var(--dz-text-muted);
+    font-size: 0.92rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.dz-detail-placeholder i {
+    font-size: 2.75rem;
+    opacity: 0.65;
+}
+
+.dz-detail-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    color: var(--dz-text);
+    word-break: break-word;
+}
+
+.dz-detail-quick-specs {
+    font-size: 0.92rem;
+    color: var(--dz-text-muted);
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.dz-detail-price-box {
+    border-top: 1px solid var(--dz-border);
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-detail-price {
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    color: var(--dz-text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Quantity Stepper & Disabled Purchase Action ---------- */
+.dz-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-sm);
+    background-color: var(--dz-surface-secondary);
+    overflow: hidden;
+}
+
+.dz-qty-btn {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: transparent;
+    color: var(--dz-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: not-allowed;
+}
+
+.dz-qty-input {
+    width: 52px;
+    height: 38px;
+    border: 0;
+    border-left: 1px solid var(--dz-border);
+    border-right: 1px solid var(--dz-border);
+    background-color: var(--dz-surface);
+    color: var(--dz-text-muted);
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: not-allowed;
+}
+
+.dz-detail-cart-btn {
+    height: 46px;
+    font-size: 0.95rem;
+}
+
+.dz-detail-cart-btn-out {
+    background-color: var(--dz-surface-secondary) !important;
+    border-color: var(--dz-border) !important;
+    color: var(--dz-text-muted) !important;
+}
+
+/* ---------- Description & Specifications Table ---------- */
+.dz-detail-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--dz-text);
+}
+
+.dz-product-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--dz-text-muted);
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.dz-spec-table-wrap {
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    overflow: hidden;
+    background-color: var(--dz-surface);
+}
+
+.dz-spec-table {
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.dz-spec-table tr + tr {
+    border-top: 1px solid var(--dz-border);
+}
+
+.dz-spec-key {
+    width: 36%;
+    background-color: var(--dz-surface-secondary);
+    color: var(--dz-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+.dz-spec-val {
+    width: 64%;
+    background-color: var(--dz-surface);
+    color: var(--dz-text-muted);
+    font-size: 0.875rem;
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+@media (max-width: 575.98px) {
+    .dz-spec-key {
+        width: 42%;
+        padding: 0.75rem 0.75rem;
+    }
+
+    .dz-spec-val {
+        width: 58%;
+        padding: 0.75rem 0.75rem;
+    }
+}
+
+/* ---------- Reviews Section ---------- */
+.dz-reviews-box {
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+}
+
+.dz-rating-stars,
+.dz-review-stars {
+    color: #d97706;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.dz-rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    color: var(--dz-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.dz-rating-pill i {
+    color: #d97706;
+}
+
+.dz-review-card {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-md);
+    padding: 1rem 1.25rem;
+}
+
+.dz-review-content {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--dz-text-muted);
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.dz-review-empty {
+    background-color: var(--dz-surface);
+    border: 1px dashed var(--dz-border-strong);
+    border-radius: var(--dz-radius-md);
+    padding: 1.75rem 1rem;
+    text-align: center;
+}

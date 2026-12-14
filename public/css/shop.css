@@ -22,6 +22,7 @@
     --dz-radius-sm: 8px;
     --dz-radius-md: 10px;
     --dz-radius-lg: 12px;
+    --dz-header-offset: 88px;
 }
 
 body.dz-body {
@@ -577,4 +578,361 @@ body.dz-body {
     padding-top: 1.25rem;
     font-size: 0.82rem;
     color: var(--dz-text-muted);
+}
+
+/* =========================================================
+   T09 — Homepage Sections: Hero, Categories, Product Card, AI
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.dz-section {
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+}
+
+.dz-section[id] {
+    scroll-margin-top: var(--dz-header-offset);
+}
+
+@media (max-width: 991.98px) {
+    :root {
+        --dz-header-offset: 128px;
+    }
+}
+
+@media (min-width: 992px) {
+    .dz-section {
+        padding-top: 1.5rem;
+        padding-bottom: 4rem;
+    }
+}
+
+.dz-section-title {
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--dz-text);
+}
+
+.dz-btn-lg {
+    padding: 0.68rem 1.25rem;
+    font-size: 0.92rem;
+}
+
+.dz-btn-primary:disabled,
+.dz-btn-secondary:disabled {
+    opacity: 0.68;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ---------- Hero Banner ---------- */
+.dz-hero-title {
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--dz-text);
+}
+
+.dz-hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--dz-text-muted);
+    max-width: 520px;
+}
+
+.dz-hero-visual {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: var(--dz-radius-lg);
+    background: linear-gradient(135deg, var(--dz-surface-secondary) 0%, var(--dz-primary-soft) 100%);
+    border: 1px solid var(--dz-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.dz-hero-visual-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    max-width: 360px;
+}
+
+.dz-hero-visual-logo {
+    height: 52px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.dz-hero-device-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.dz-hero-device-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--dz-radius-md);
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    color: var(--dz-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+/* ---------- Categories ---------- */
+.dz-category-card {
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.7rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dz-category-card:hover {
+    border-color: var(--dz-primary);
+    background-color: var(--dz-primary-soft);
+}
+
+.dz-category-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--dz-radius-sm);
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    color: var(--dz-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.dz-category-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--dz-text);
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+/* ---------- Product Card (Tái sử dụng cho T09 & T11) ---------- */
+.dz-product-card {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 0.9rem;
+    transition: border-color 0.15s ease;
+}
+
+.dz-product-card:hover {
+    border-color: var(--dz-border-strong);
+}
+
+.dz-product-thumb {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: var(--dz-radius-md);
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dz-product-thumb.is-out-of-stock {
+    opacity: 0.72;
+}
+
+.dz-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dz-product-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    color: var(--dz-text-muted);
+    font-size: 0.8rem;
+    padding: 1rem;
+    text-align: center;
+}
+
+.dz-product-placeholder i {
+    font-size: 1.75rem;
+    opacity: 0.7;
+}
+
+.dz-stock-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.dz-stock-badge.is-in-stock {
+    background-color: var(--dz-success-bg);
+    color: var(--dz-success-text);
+}
+
+.dz-stock-badge.is-out-of-stock {
+    background-color: var(--dz-error-bg);
+    color: var(--dz-error-text);
+}
+
+.dz-product-name {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--dz-text);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    min-height: 2.75rem;
+}
+
+.dz-product-specs {
+    font-size: 0.82rem;
+    color: var(--dz-text-muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    min-height: 2.38rem;
+}
+
+.dz-product-footer {
+    border-top: 1px solid var(--dz-border);
+}
+
+.dz-product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dz-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.dz-card-detail-btn {
+    height: 38px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.84rem;
+}
+
+.dz-card-cart-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--dz-radius-sm);
+    border: 1px solid var(--dz-primary);
+    background-color: var(--dz-primary);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.dz-card-cart-btn.is-out-of-stock {
+    background-color: var(--dz-surface-secondary);
+    border-color: var(--dz-border);
+    color: var(--dz-text-muted);
+    opacity: 0.85;
+}
+
+/* Giảm lưới sản phẩm xuống 1 cột ở màn hình rất hẹp (< 380px) để card không bị chật */
+@media (max-width: 379.98px) {
+    .dz-product-grid > .col {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+/* ---------- Empty State ---------- */
+.dz-empty-state {
+    background-color: var(--dz-surface-secondary);
+    border: 1px dashed var(--dz-border-strong);
+    border-radius: var(--dz-radius-lg);
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+}
+
+.dz-empty-icon {
+    font-size: 2rem;
+    color: var(--dz-text-muted);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- AI Assistant Section ---------- */
+.dz-ai-banner {
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+}
+
+.dz-ai-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--dz-radius-md);
+    background-color: var(--dz-primary-soft);
+    color: var(--dz-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.dz-ai-preview-card {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+}
+
+.dz-preview-select {
+    background-color: var(--dz-surface-secondary);
+    border-color: var(--dz-border);
+    color: var(--dz-text);
+    font-size: 0.88rem;
+    border-radius: var(--dz-radius-sm);
+}
+
+.dz-preview-select:disabled {
+    background-color: var(--dz-surface-secondary);
+    opacity: 0.85;
+    cursor: not-allowed;
 }

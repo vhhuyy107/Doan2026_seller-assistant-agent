@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ShopController;
 use App\Http\Controllers\SpecificationController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,11 +16,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 // ==========================================
-// 0. TRANG CỬA HÀNG CÔNG KHAI (TẠM THỜI)
+// 0. TRANG CHỦ CỬA HÀNG CÔNG KHAI (DIGIZONE)
 // ==========================================
-Route::get('/shop', function () {
-    return view('shop.index');
-})->name('shop.index');
+Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 
 // ==========================================
 // 1. DÀNH CHO KHÁCH (CHƯA ĐĂNG NHẬP)

@@ -18,7 +18,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Storefront CSS -->
-    <link href="{{ asset('css/shop.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/shop.css') . '?v=' . filemtime(public_path('css/shop.css')) }}" rel="stylesheet">
     @stack('styles')
 </head>
 <body class="dz-body">

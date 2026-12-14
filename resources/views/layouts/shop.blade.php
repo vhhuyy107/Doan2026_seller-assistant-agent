@@ -142,13 +142,32 @@
                             </form>
                         @endguest
 
-                        <button type="button"
-                                class="dz-icon-btn"
-                                disabled
-                                title="Giỏ hàng sẽ triển khai ở giai đoạn tiếp theo"
-                                aria-label="Giỏ hàng chưa khả dụng">
-                            <i class="bi bi-cart3"></i>
-                        </button>
+                        @if(auth()->check() && auth()->user()->isCustomer())
+                            <a href="{{ route('cart.index') }}"
+                               class="dz-icon-btn position-relative"
+                               title="Giỏ hàng của tôi"
+                               aria-label="Giỏ hàng ({{ $cartTotalQuantity ?? 0 }} sản phẩm)">
+                                <i class="bi bi-cart3" aria-hidden="true"></i>
+                                @if(($cartTotalQuantity ?? 0) > 0)
+                                    <span class="dz-cart-badge">{{ $cartTotalQuantity }}</span>
+                                @endif
+                            </a>
+                        @elseif(auth()->guest())
+                            <a href="{{ route('login') }}"
+                               class="dz-icon-btn"
+                               title="Đăng nhập để sử dụng giỏ hàng"
+                               aria-label="Đăng nhập để sử dụng giỏ hàng">
+                                <i class="bi bi-cart3" aria-hidden="true"></i>
+                            </a>
+                        @else
+                            <button type="button"
+                                    class="dz-icon-btn"
+                                    disabled
+                                    title="Giỏ hàng chỉ dành cho khách hàng"
+                                    aria-label="Giỏ hàng chỉ dành cho khách hàng">
+                                <i class="bi bi-cart3" aria-hidden="true"></i>
+                            </button>
+                        @endif
                     </div>
                 </div>
 
@@ -164,13 +183,32 @@
                         <i class="bi {{ auth()->check() ? 'bi-person-check' : 'bi-person' }}"></i>
                     </button>
 
-                    <button type="button"
-                            class="dz-icon-btn"
-                            disabled
-                            title="Giỏ hàng sẽ triển khai ở giai đoạn tiếp theo"
-                            aria-label="Giỏ hàng chưa khả dụng">
-                        <i class="bi bi-cart3"></i>
-                    </button>
+                    @if(auth()->check() && auth()->user()->isCustomer())
+                        <a href="{{ route('cart.index') }}"
+                           class="dz-icon-btn position-relative"
+                           title="Giỏ hàng của tôi"
+                           aria-label="Giỏ hàng ({{ $cartTotalQuantity ?? 0 }} sản phẩm)">
+                            <i class="bi bi-cart3" aria-hidden="true"></i>
+                            @if(($cartTotalQuantity ?? 0) > 0)
+                                <span class="dz-cart-badge">{{ $cartTotalQuantity }}</span>
+                            @endif
+                        </a>
+                    @elseif(auth()->guest())
+                        <a href="{{ route('login') }}"
+                           class="dz-icon-btn"
+                           title="Đăng nhập để sử dụng giỏ hàng"
+                           aria-label="Đăng nhập để sử dụng giỏ hàng">
+                            <i class="bi bi-cart3" aria-hidden="true"></i>
+                        </a>
+                    @else
+                        <button type="button"
+                                class="dz-icon-btn"
+                                disabled
+                                title="Giỏ hàng chỉ dành cho khách hàng"
+                                aria-label="Giỏ hàng chỉ dành cho khách hàng">
+                            <i class="bi bi-cart3" aria-hidden="true"></i>
+                        </button>
+                    @endif
                 </div>
 
             </div>

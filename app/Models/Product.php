@@ -86,4 +86,12 @@ class Product extends Model
     {
         return $this->hasMany(PricingSuggestion::class);
     }
+
+    /**
+     * Sản phẩm có thể xuất hiện trong nhiều mục giỏ hàng.
+     */
+    public function cartItems()
+    {
+        return $this->hasMany(CartItem::class);
+    }
 }

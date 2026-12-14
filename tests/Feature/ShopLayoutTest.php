@@ -159,7 +159,7 @@ class ShopLayoutTest extends TestCase
         $guestHtml = $this->get(route('shop.index'))->assertStatus(200)->getContent();
         $this->assertStringContainsString('aria-label="Đăng nhập hoặc đăng ký"', $guestHtml);
         $this->assertStringContainsString('aria-label="Mở menu điều hướng"', $guestHtml);
-        $this->assertStringContainsString('aria-label="Giỏ hàng chưa khả dụng"', $guestHtml);
+        $this->assertStringContainsString('aria-label="Đăng nhập để sử dụng giỏ hàng"', $guestHtml);
         $this->assertStringContainsString('id="shopMobileNav"', $guestHtml);
         $this->assertStringContainsString('Đăng ký tài khoản', $guestHtml);
 

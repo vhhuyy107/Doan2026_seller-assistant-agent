@@ -1577,3 +1577,74 @@ html {
     padding: 0.38rem 0.75rem;
     font-size: 0.82rem;
 }
+
+/* =========================================================
+   T13 — Cart Badge, Active Cart Actions & Basic Cart Page
+   ========================================================= */
+
+.dz-cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background-color: var(--dz-primary);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.dz-card-cart-btn.is-enabled {
+    opacity: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dz-card-cart-btn.is-enabled:hover {
+    background-color: var(--dz-primary-hover);
+    border-color: var(--dz-primary-hover);
+    color: #ffffff;
+}
+
+.dz-qty-stepper.is-enabled {
+    background-color: var(--dz-surface);
+}
+
+.dz-qty-btn.is-enabled {
+    color: var(--dz-text);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.dz-qty-btn.is-enabled:hover {
+    background-color: var(--dz-surface-secondary);
+}
+
+.dz-qty-input.is-enabled {
+    color: var(--dz-text);
+    cursor: text;
+}
+
+.dz-cart-item-card {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 1rem 1.25rem;
+}
+
+.dz-cart-thumb {
+    width: 76px;
+    height: 76px;
+    border-radius: var(--dz-radius-sm);
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

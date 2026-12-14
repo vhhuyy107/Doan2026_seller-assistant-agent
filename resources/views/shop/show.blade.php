@@ -99,51 +99,109 @@
                         </div>
                     </div>
 
-                    <!-- Khu vực thao tác mua hàng (chưa triển khai giỏ hàng ở T10 -> disabled) -->
-                    <div class="dz-purchase-box d-flex flex-column gap-3">
-                        <div class="d-flex flex-wrap align-items-center gap-3">
-                            <label for="dz-qty-input" class="small fw-semibold text-dark mb-0">Số lượng</label>
-                            <div class="dz-qty-stepper" aria-label="Chọn số lượng (chưa khả dụng)">
+                    <!-- Khu vực thao tác mua hàng -->
+                    @if(!$inStock)
+                        <div class="dz-purchase-box d-flex flex-column gap-3">
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <label for="dz-qty-input" class="small fw-semibold text-dark mb-0">Số lượng</label>
+                                <div class="dz-qty-stepper" aria-label="Chọn số lượng (hết hàng)">
+                                    <button type="button" class="dz-qty-btn" disabled aria-label="Giảm số lượng">
+                                        <i class="bi bi-dash" aria-hidden="true"></i>
+                                    </button>
+                                    <input id="dz-qty-input" type="number" class="dz-qty-input" value="0" min="1" disabled aria-label="Số lượng sản phẩm">
+                                    <button type="button" class="dz-qty-btn" disabled aria-label="Tăng số lượng">
+                                        <i class="bi bi-plus" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
                                 <button type="button"
-                                        class="dz-qty-btn"
+                                        class="dz-btn-primary dz-detail-cart-btn w-100 dz-detail-cart-btn-out"
                                         disabled
-                                        aria-label="Giảm số lượng (chưa khả dụng)">
-                                    <i class="bi bi-dash" aria-hidden="true"></i>
+                                        title="Sản phẩm hiện đang hết hàng">
+                                    <i class="bi bi-cart-x" aria-hidden="true"></i>
+                                    <span>Sản phẩm đã hết hàng</span>
                                 </button>
-                                <input id="dz-qty-input"
-                                       type="number"
-                                       class="dz-qty-input"
-                                       value="{{ $inStock ? 1 : 0 }}"
-                                       min="1"
-                                       disabled
-                                       aria-label="Số lượng sản phẩm">
+                                <p class="small dz-text-muted mt-2 mb-0">
+                                    Sản phẩm tạm thời hết hàng, hiện chưa thể đặt mua.
+                                </p>
+                            </div>
+                        </div>
+                    @elseif(auth()->check() && auth()->user()->isCustomer())
+                        <form method="POST" action="{{ route('cart.items.store') }}" class="dz-purchase-box d-flex flex-column gap-3">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <label for="dz-qty-input" class="small fw-semibold text-dark mb-0">Số lượng</label>
+                                <div class="dz-qty-stepper is-enabled">
+                                    <button type="button"
+                                            class="dz-qty-btn is-enabled"
+                                            data-qty-step="-1"
+                                            aria-label="Giảm số lượng">
+                                        <i class="bi bi-dash" aria-hidden="true"></i>
+                                    </button>
+                                    <input id="dz-qty-input"
+                                           name="quantity"
+                                           type="number"
+                                           class="dz-qty-input is-enabled"
+                                           value="{{ is_scalar(old('quantity')) ? old('quantity') : 1 }}"
+                                           min="1"
+                                           max="{{ $product->stock_quantity }}"
+                                           step="1"
+                                           required
+                                           aria-label="Số lượng sản phẩm">
+                                    <button type="button"
+                                            class="dz-qty-btn is-enabled"
+                                            data-qty-step="1"
+                                            aria-label="Tăng số lượng">
+                                        <i class="bi bi-plus" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <span class="small dz-text-muted">
+                                    Còn {{ $product->stock_quantity }} sản phẩm
+                                </span>
+                            </div>
+
+                            @error('quantity')
+                                <div class="small text-danger">{{ $message }}</div>
+                            @enderror
+
+                            <div>
+                                <button type="submit" class="dz-btn-primary dz-detail-cart-btn w-100">
+                                    <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                                    <span>Thêm vào giỏ hàng</span>
+                                </button>
+                            </div>
+                        </form>
+                    @elseif(auth()->guest())
+                        <div class="dz-purchase-box d-flex flex-column gap-3">
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <span class="small fw-semibold text-dark">Số lượng</span>
+                                <span class="small dz-text-muted">Còn {{ $product->stock_quantity }} sản phẩm</span>
+                            </div>
+
+                            <div>
+                                <a href="{{ route('login') }}" class="dz-btn-primary dz-detail-cart-btn w-100">
+                                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                                    <span>Đăng nhập để thêm vào giỏ hàng</span>
+                                </a>
+                            </div>
+                        </div>
+                    @else
+                        <div class="dz-purchase-box d-flex flex-column gap-3">
+                            <div>
                                 <button type="button"
-                                        class="dz-qty-btn"
+                                        class="dz-btn-primary dz-detail-cart-btn w-100 dz-detail-cart-btn-out"
                                         disabled
-                                        aria-label="Tăng số lượng (chưa khả dụng)">
-                                    <i class="bi bi-plus" aria-hidden="true"></i>
+                                        title="Giỏ hàng chỉ dành cho tài khoản khách hàng">
+                                    <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                                    <span>Giỏ hàng chỉ dành cho khách hàng</span>
                                 </button>
                             </div>
                         </div>
-
-                        <div>
-                            <button type="button"
-                                    class="dz-btn-primary dz-detail-cart-btn w-100 {{ $inStock ? '' : 'dz-detail-cart-btn-out' }}"
-                                    disabled
-                                    title="{{ $inStock ? 'Chức năng giỏ hàng sẽ triển khai ở giai đoạn tiếp theo' : 'Sản phẩm hiện đang hết hàng' }}">
-                                <i class="bi {{ $inStock ? 'bi-cart-plus' : 'bi-cart-x' }}" aria-hidden="true"></i>
-                                <span>{{ $inStock ? 'Thêm vào giỏ hàng' : 'Sản phẩm đã hết hàng' }}</span>
-                            </button>
-
-                            <p class="small dz-text-muted mt-2 mb-0">
-                                @if($inStock)
-                                    Chức năng thêm vào giỏ hàng và đặt mua sẽ được mở ở giai đoạn tiếp theo.
-                                @else
-                                    Sản phẩm tạm thời hết hàng, hiện chưa thể đặt mua.
-                                @endif
-                            </p>
-                        </div>
-                    </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -271,3 +329,22 @@
         </section>
     @endif
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        const input = document.getElementById('dz-qty-input');
+        if (!input || input.disabled) return;
+        const maxQty = parseInt(input.getAttribute('max') || '1', 10);
+        document.querySelectorAll('[data-qty-step]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const delta = parseInt(btn.getAttribute('data-qty-step') || '0', 10);
+                let current = parseInt(input.value || '1', 10);
+                if (isNaN(current)) current = 1;
+                const next = Math.max(1, Math.min(maxQty, current + delta));
+                input.value = String(next);
+            });
+        });
+    })();
+</script>
+@endpush

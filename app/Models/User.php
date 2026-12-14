@@ -66,4 +66,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Address::class);
     }
+
+    /**
+     * Giỏ hàng duy nhất của khách hàng.
+     */
+    public function cart()
+    {
+        return $this->hasOne(Cart::class);
+    }
 }

@@ -70,13 +70,42 @@
                 Xem chi tiết
             </a>
 
-            <button type="button"
-                    class="dz-card-cart-btn {{ $inStock ? '' : 'is-out-of-stock' }}"
-                    disabled
-                    title="{{ $inStock ? 'Chức năng giỏ hàng sẽ triển khai ở giai đoạn tiếp theo' : 'Sản phẩm đã hết hàng' }}"
-                    aria-label="{{ $inStock ? 'Thêm vào giỏ hàng (chưa khả dụng)' : 'Sản phẩm đã hết hàng' }}">
-                <i class="bi {{ $inStock ? 'bi-cart-plus' : 'bi-cart-x' }}" aria-hidden="true"></i>
-            </button>
+            @if(!$inStock)
+                <button type="button"
+                        class="dz-card-cart-btn is-out-of-stock"
+                        disabled
+                        title="Sản phẩm đã hết hàng"
+                        aria-label="Sản phẩm đã hết hàng">
+                    <i class="bi bi-cart-x" aria-hidden="true"></i>
+                </button>
+            @elseif(auth()->check() && auth()->user()->isCustomer())
+                <form method="POST" action="{{ route('cart.items.store') }}" class="m-0">
+                    @csrf
+                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit"
+                            class="dz-card-cart-btn is-enabled"
+                            title="Thêm vào giỏ hàng"
+                            aria-label="Thêm {{ $product->name }} vào giỏ hàng">
+                        <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                    </button>
+                </form>
+            @elseif(auth()->guest())
+                <a href="{{ route('login') }}"
+                   class="dz-card-cart-btn is-enabled text-decoration-none"
+                   title="Đăng nhập để thêm vào giỏ hàng"
+                   aria-label="Đăng nhập để thêm {{ $product->name }} vào giỏ hàng">
+                    <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                </a>
+            @else
+                <button type="button"
+                        class="dz-card-cart-btn"
+                        disabled
+                        title="Giỏ hàng chỉ dành cho tài khoản khách hàng"
+                        aria-label="Giỏ hàng chỉ dành cho khách hàng">
+                    <i class="bi bi-cart-plus" aria-hidden="true"></i>
+                </button>
+            @endif
         </div>
     </div>
 </article>

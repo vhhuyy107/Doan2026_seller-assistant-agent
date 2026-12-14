@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
@@ -63,8 +64,13 @@ Route::middleware(['auth', 'active'])->group(function () {
     })->name('home');
 
     // ------------------------------------------
-    // CÁC MODULE DÀNH RIÊNG CHO CUSTOMER (TÀI KHOẢN & SỔ ĐỊA CHỈ)
+    // CÁC MODULE DÀNH RIÊNG CHO CUSTOMER (GIỎ HÀNG, TÀI KHOẢN & SỔ ĐỊA CHỈ)
     // ------------------------------------------
+    Route::middleware('role:customer')->group(function () {
+        Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+        Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
+    });
+
     Route::middleware('role:customer')->prefix('account')->name('account.')->group(function () {
         Route::get('/profile', [CustomerProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [CustomerProfileController::class, 'update'])->name('profile.update');

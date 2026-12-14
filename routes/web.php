@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 // 0. TRANG CỬA HÀNG CÔNG KHAI (DIGIZONE)
 // ==========================================
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/shop/products', [ShopController::class, 'products'])->name('shop.products.index');
 Route::get('/shop/products/{slug}', [ShopController::class, 'show'])->name('shop.products.show');
 
 // ==========================================

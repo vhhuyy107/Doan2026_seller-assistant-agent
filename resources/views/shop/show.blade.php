@@ -18,7 +18,9 @@
             @if($product->category)
                 <li class="dz-breadcrumb-sep" aria-hidden="true">/</li>
                 <li class="dz-breadcrumb-item">
-                    <span class="dz-breadcrumb-text">{{ $product->category->name }}</span>
+                    <a href="{{ route('shop.products.index', ['category' => $product->category->slug]) }}" class="dz-breadcrumb-link">
+                        {{ $product->category->name }}
+                    </a>
                 </li>
             @endif
             <li class="dz-breadcrumb-sep" aria-hidden="true">/</li>
@@ -253,8 +255,9 @@
                 <h2 id="dz-related-heading" class="dz-detail-section-title mb-0">
                     Sản phẩm liên quan
                 </h2>
-                <a href="{{ route('shop.index') }}#san-pham" class="small fw-semibold dz-text-primary text-decoration-none">
-                    Về trang chủ <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                <a href="{{ route('shop.products.index', $product->category ? ['category' => $product->category->slug] : []) }}" class="dz-link-more">
+                    <span>Xem tất cả</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
 

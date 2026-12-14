@@ -42,6 +42,7 @@ class ShopLayoutTest extends TestCase
             ->assertSee('TECH MADE SIMPLE')
             ->assertSee('Trang chủ')
             ->assertSee('Sản phẩm')
+            ->assertSee(route('shop.products.index'), false)
             ->assertSee('Tư vấn AI')
             ->assertSee('Đăng nhập')
             ->assertSee('Đăng ký')

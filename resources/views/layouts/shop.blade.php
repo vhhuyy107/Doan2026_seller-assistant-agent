@@ -54,11 +54,10 @@
                            class="dz-nav-link {{ request()->routeIs('shop.index') ? 'is-active' : '' }}">
                             Trang chủ
                         </a>
-                        <span class="dz-nav-link is-disabled"
-                              title="Danh sách sản phẩm sẽ triển khai ở giai đoạn tiếp theo"
-                              aria-disabled="true">
+                        <a href="{{ route('shop.products.index') }}"
+                           class="dz-nav-link {{ request()->routeIs('shop.products.*') ? 'is-active' : '' }}">
                             Sản phẩm
-                        </span>
+                        </a>
                         <span class="dz-nav-link is-disabled"
                               title="Trợ lý tư vấn AI sẽ triển khai ở giai đoạn tiếp theo"
                               aria-disabled="true">
@@ -69,14 +68,18 @@
 
                 <!-- Nhóm phải Desktop: Ô tìm kiếm co giãn + Tài khoản + Giỏ hàng -->
                 <div class="dz-header-right d-none d-lg-flex">
-                    <div class="dz-search-wrap" title="Chức năng tìm kiếm sẽ triển khai ở giai đoạn tiếp theo">
+                    <form method="GET" action="{{ route('shop.products.index') }}" class="dz-search-wrap" role="search">
                         <input type="search"
+                               name="q"
+                               value="{{ is_string(request('q')) ? trim(request('q')) : '' }}"
+                               maxlength="255"
                                class="dz-search-input"
                                placeholder="Bạn đang tìm sản phẩm gì?"
-                               aria-label="Tìm kiếm sản phẩm (chưa khả dụng)"
-                               disabled>
-                        <i class="bi bi-search dz-search-icon" aria-hidden="true"></i>
-                    </div>
+                               aria-label="Tìm kiếm sản phẩm">
+                        <button type="submit" class="dz-search-submit" aria-label="Tìm kiếm">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                        </button>
+                    </form>
 
                     <div class="dz-header-actions">
                         @guest
@@ -149,14 +152,18 @@
 
             <!-- Thanh tìm kiếm hàng riêng trên Mobile (< 992px) -->
             <div class="dz-mobile-search d-lg-none">
-                <div class="dz-search-wrap" title="Chức năng tìm kiếm sẽ triển khai ở giai đoạn tiếp theo">
+                <form method="GET" action="{{ route('shop.products.index') }}" class="dz-search-wrap" role="search">
                     <input type="search"
+                           name="q"
+                           value="{{ is_string(request('q')) ? trim(request('q')) : '' }}"
+                           maxlength="255"
                            class="dz-search-input"
                            placeholder="Bạn đang tìm sản phẩm gì?"
-                           aria-label="Tìm kiếm sản phẩm (chưa khả dụng)"
-                           disabled>
-                    <i class="bi bi-search dz-search-icon" aria-hidden="true"></i>
-                </div>
+                           aria-label="Tìm kiếm sản phẩm">
+                    <button type="submit" class="dz-search-submit" aria-label="Tìm kiếm">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </button>
+                </form>
             </div>
         </div>
     </header>
@@ -184,10 +191,10 @@
                    class="dz-offcanvas-link {{ request()->routeIs('shop.index') ? 'is-active' : '' }}">
                     <span><i class="bi bi-house-door me-2"></i>Trang chủ</span>
                 </a>
-                <span class="dz-offcanvas-link is-disabled" aria-disabled="true">
+                <a href="{{ route('shop.products.index') }}"
+                   class="dz-offcanvas-link {{ request()->routeIs('shop.products.*') ? 'is-active' : '' }}">
                     <span><i class="bi bi-grid me-2"></i>Sản phẩm</span>
-                    <span class="dz-badge-muted">Sắp ra mắt</span>
-                </span>
+                </a>
                 <span class="dz-offcanvas-link is-disabled" aria-disabled="true">
                     <span><i class="bi bi-stars me-2"></i>Tư vấn AI</span>
                     <span class="dz-badge-muted">Sắp ra mắt</span>

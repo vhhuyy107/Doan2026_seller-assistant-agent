@@ -86,7 +86,6 @@
             <h2 id="dz-categories-heading" class="dz-section-title mb-0">
                 Khám phá danh mục
             </h2>
-            <span class="dz-badge-muted">Lọc danh mục sắp ra mắt</span>
         </div>
 
         @if($categories->isEmpty())
@@ -99,12 +98,13 @@
             <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
                 @foreach($categories as $category)
                     <div class="col">
-                        <div class="dz-category-card h-100" title="Chức năng lọc theo danh mục sẽ triển khai ở giai đoạn tiếp theo">
+                        <a href="{{ route('shop.products.index', ['category' => $category->slug]) }}"
+                           class="dz-category-card h-100 text-decoration-none">
                             <div class="dz-category-icon" aria-hidden="true">
                                 <i class="bi {{ $resolveCategoryIcon($category->slug, $category->name) }}"></i>
                             </div>
                             <span class="dz-category-name">{{ $category->name }}</span>
-                        </div>
+                        </a>
                     </div>
                 @endforeach
             </div>
@@ -117,9 +117,10 @@
             <h2 id="dz-products-heading" class="dz-section-title mb-0">
                 Sản phẩm nổi bật
             </h2>
-            <span class="small dz-text-muted" title="Trang danh sách tất cả sản phẩm sẽ triển khai ở giai đoạn tiếp theo">
-                Hiển thị tối đa 8 sản phẩm mới nhất
-            </span>
+            <a href="{{ route('shop.products.index') }}" class="dz-link-more">
+                <span>Xem tất cả</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
 
         @if($products->isEmpty())

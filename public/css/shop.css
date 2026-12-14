@@ -1228,3 +1228,234 @@ html {
     padding: 1.75rem 1rem;
     text-align: center;
 }
+
+/* =========================================================
+   T11 — Product Listing, Filter Sidebar, Search Submit & Pagination
+   ========================================================= */
+
+.dz-search-submit {
+    position: absolute;
+    right: 0.3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--dz-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.dz-search-submit:hover {
+    color: var(--dz-primary);
+    background-color: var(--dz-primary-soft);
+}
+
+.dz-link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dz-primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.dz-link-more:hover {
+    color: var(--dz-primary-hover);
+}
+
+.dz-listing-title {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--dz-text);
+}
+
+.dz-result-count {
+    font-size: 0.9rem;
+    color: var(--dz-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Filter Sidebar ---------- */
+.dz-filter-sidebar {
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 1.25rem;
+}
+
+.dz-filter-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dz-text);
+}
+
+.dz-reset-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--dz-primary);
+    text-decoration: none;
+}
+
+.dz-reset-link:hover {
+    color: var(--dz-primary-hover);
+    text-decoration: underline;
+}
+
+.dz-filter-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.dz-filter-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dz-text);
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+.dz-filter-sublabel {
+    font-size: 0.78rem;
+    color: var(--dz-text-muted);
+    margin-bottom: 0.2rem;
+    display: block;
+}
+
+.dz-filter-input {
+    width: 100%;
+    height: 38px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-sm);
+    background-color: var(--dz-surface);
+    color: var(--dz-text);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dz-filter-input:focus {
+    outline: none;
+    border-color: var(--dz-primary);
+    box-shadow: 0 0 0 3px rgba(0, 125, 138, 0.14);
+}
+
+.dz-filter-search-icon {
+    position: absolute;
+    right: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dz-text-muted);
+    font-size: 0.88rem;
+    pointer-events: none;
+}
+
+.dz-radio-item,
+.dz-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--dz-text);
+    cursor: pointer;
+    word-break: break-word;
+}
+
+.dz-radio-item input,
+.dz-checkbox-item input {
+    accent-color: var(--dz-primary);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* ---------- Listing Toolbar & Sort ---------- */
+.dz-listing-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-sort-select {
+    height: 38px;
+    padding: 0.35rem 2rem 0.35rem 0.75rem;
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-sm);
+    background-color: var(--dz-surface);
+    color: var(--dz-text);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.dz-sort-select:focus {
+    outline: none;
+    border-color: var(--dz-primary);
+    box-shadow: 0 0 0 3px rgba(0, 125, 138, 0.14);
+}
+
+.dz-filter-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background-color: var(--dz-primary);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* ---------- Bootstrap 5 Pagination Override ---------- */
+.dz-pagination-wrap .pagination {
+    margin-bottom: 0;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.dz-pagination-wrap .page-link {
+    border-radius: var(--dz-radius-sm) !important;
+    border: 1px solid var(--dz-border);
+    color: var(--dz-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+}
+
+.dz-pagination-wrap .page-link:hover {
+    background-color: var(--dz-surface-secondary);
+    border-color: var(--dz-border-strong);
+    color: var(--dz-primary);
+}
+
+.dz-pagination-wrap .page-item.active .page-link {
+    background-color: var(--dz-primary);
+    border-color: var(--dz-primary);
+    color: #ffffff;
+}
+
+.dz-pagination-wrap .page-item.disabled .page-link {
+    background-color: var(--dz-surface-secondary);
+    border-color: var(--dz-border);
+    color: var(--dz-text-muted);
+}

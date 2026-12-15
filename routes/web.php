@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\ProductController;
@@ -71,6 +72,9 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
         Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.items.update');
         Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+
+        // Trang thanh toán (chỉ xem, chưa có xử lý đặt hàng)
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     });
 
     Route::middleware('role:customer')->prefix('account')->name('account.')->group(function () {

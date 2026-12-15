@@ -460,8 +460,7 @@ class CartManagementTest extends TestCase
             ->assertSee('200.000,5 ₫')
             ->assertSee('259.999 ₫')
             ->assertSee('Tiến hành đặt hàng')
-            ->assertSee('disabled', false)
-            ->assertSee('T17')
+            ->assertSee(route('checkout.index'), false)
             ->assertSee(route('shop.products.index'), false);
 
         // Khi giá sản phẩm trong DB thay đổi, giỏ hàng tính lại ngay theo giá mới

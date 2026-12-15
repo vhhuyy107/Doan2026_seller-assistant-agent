@@ -252,16 +252,21 @@
                     @endif
 
                     <div class="d-flex flex-column gap-2 mt-4">
-                        <button type="button"
-                                class="dz-btn-primary dz-detail-cart-btn w-100"
-                                disabled
-                                title="Chức năng đặt hàng sẽ triển khai ở T17">
-                            Tiến hành đặt hàng
-                        </button>
-                        <p class="small dz-text-muted text-center mb-1">
-                            Chức năng đặt hàng chưa khả dụng (sẽ mở ở T17).
-                        </p>
-
+                        @if($hasInvalidItems)
+                            <button type="button"
+                                    class="dz-btn-primary dz-detail-cart-btn w-100"
+                                    disabled
+                                    title="Vui lòng cập nhật giỏ hàng trước khi đặt hàng">
+                                Tiến hành đặt hàng
+                            </button>
+                            <p class="small dz-text-muted text-center mb-1">
+                                Vui lòng xóa hoặc điều chỉnh sản phẩm không hợp lệ trước khi tiến hành đặt hàng.
+                            </p>
+                        @else
+                            <a href="{{ route('checkout.index') }}" class="dz-btn-primary dz-detail-cart-btn w-100">
+                                Tiến hành đặt hàng
+                            </a>
+                        @endif
                         <a href="{{ route('shop.products.index') }}" class="dz-btn-secondary dz-detail-cart-btn w-100">
                             Tiếp tục mua sắm
                         </a>

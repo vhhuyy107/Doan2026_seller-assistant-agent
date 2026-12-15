@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\User;
+use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -310,12 +311,7 @@ class CartController extends Controller
      */
     private function normalizeDecimal(string $value): string
     {
-        $trimmed = trim($value);
-        if (!preg_match('/^-?\d+(\.\d+)?$/', $trimmed)) {
-            return '0.00';
-        }
-
-        return bcadd($trimmed, '0', 2);
+        return Money::normalize($value);
     }
 
     /**
@@ -323,14 +319,6 @@ class CartController extends Controller
      */
     private function formatVnd(string $decimalAmount): string
     {
-        $parts = explode('.', $decimalAmount);
-        $intPart = $parts[0] === '' ? '0' : $parts[0];
-        $decPart = isset($parts[1]) ? rtrim($parts[1], '0') : '';
-
-        $formattedInt = (string) preg_replace('/\B(?=(\d{3})+(?!\d))/', '.', $intPart);
-
-        return $decPart !== ''
-            ? $formattedInt . ',' . $decPart . ' ₫'
-            : $formattedInt . ' ₫';
+        return Money::formatVnd($decimalAmount);
     }
 }

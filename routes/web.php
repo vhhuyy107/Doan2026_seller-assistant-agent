@@ -69,6 +69,8 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::middleware('role:customer')->group(function () {
         Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
         Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
+        Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.items.update');
+        Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy');
     });
 
     Route::middleware('role:customer')->prefix('account')->name('account.')->group(function () {

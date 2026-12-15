@@ -1648,3 +1648,112 @@ html {
     align-items: center;
     justify-content: center;
 }
+
+/* =========================================================
+   T14 — Full Shopping Cart Table, Stepper & Order Summary
+   ========================================================= */
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.dz-cart-table-wrap {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    overflow: hidden;
+}
+
+.dz-cart-table-head {
+    grid-template-columns: minmax(0, 1fr) 110px 175px 120px 44px;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--dz-surface-secondary);
+    border-bottom: 1px solid var(--dz-border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--dz-text-muted);
+}
+
+.dz-cart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+}
+
+.dz-cart-row + .dz-cart-row {
+    border-top: 1px solid var(--dz-border);
+}
+
+@media (min-width: 992px) {
+    .dz-cart-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 110px 175px 120px 44px;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 1.1rem 1.25rem;
+    }
+}
+
+.dz-cart-product-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--dz-text);
+    word-break: break-word;
+}
+
+.dz-cart-thumb.is-out-of-stock {
+    opacity: 0.65;
+}
+
+.dz-cart-stepper .dz-qty-btn {
+    width: 32px;
+    height: 34px;
+}
+
+.dz-cart-stepper .dz-qty-input {
+    width: 46px;
+    height: 34px;
+    font-size: 0.85rem;
+}
+
+.dz-cart-update-btn {
+    height: 34px;
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
+}
+
+.dz-cart-remove-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.55rem;
+    border-radius: var(--dz-radius-sm);
+    border: 1px solid var(--dz-border);
+    background-color: var(--dz-surface);
+    color: var(--dz-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dz-cart-remove-btn:hover {
+    background-color: var(--dz-error-bg);
+    border-color: #fecaca;
+    color: var(--dz-error-text);
+}
+
+.dz-cart-summary {
+    background-color: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    padding: 1.35rem;
+}
+
+.dz-cart-total-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dz-primary);
+}

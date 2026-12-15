@@ -94,4 +94,12 @@ class Product extends Model
     {
         return $this->hasMany(CartItem::class);
     }
+
+    /**
+     * Sản phẩm có thể xuất hiện trong nhiều dòng chi tiết đơn hàng (RESTRICT xóa).
+     */
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 }

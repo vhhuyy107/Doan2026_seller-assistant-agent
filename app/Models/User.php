@@ -74,4 +74,12 @@ class User extends Authenticatable
     {
         return $this->hasOne(Cart::class);
     }
+
+    /**
+     * Danh sách đơn hàng của người dùng.
+     */
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
 }

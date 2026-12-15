@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -134,15 +135,29 @@ class ProductController extends Controller
 
     /**
      * Xóa sản phẩm.
+     * Không cho phép xóa cứng nếu sản phẩm đã xuất hiện trong order_items để bảo toàn lịch sử đơn hàng.
      * Các bảng con (specifications, reviews, description_histories, pricing_suggestions)
-     * đã khai báo CASCADE trong migration → tự xóa theo.
+     * đã khai báo CASCADE trong migration → tự xóa theo khi sản phẩm chưa có đơn hàng.
      */
     public function destroy(Product $product)
     {
         $name  = $product->name;
         $image = $product->image;
 
-        $product->delete();
+        if ($product->orderItems()->exists()) {
+            return redirect()
+                ->route('products.index')
+                ->with('error', 'Không thể xóa sản phẩm "' . $name . '" vì đã có lịch sử đơn hàng. Vui lòng chuyển trạng thái sản phẩm sang Ngừng kinh doanh (inactive) thay vì xóa.');
+        }
+
+        try {
+            $product->delete();
+        } catch (QueryException $e) {
+            // Lớp bảo vệ cuối cùng từ khóa ngoại RESTRICT nếu có giao dịch phát sinh đồng thời
+            return redirect()
+                ->route('products.index')
+                ->with('error', 'Không thể xóa sản phẩm "' . $name . '" vì đang liên kết với dữ liệu đơn hàng. Vui lòng chuyển trạng thái sản phẩm sang Ngừng kinh doanh (inactive) thay vì xóa.');
+        }
 
         // Chỉ xóa file ảnh sau khi xóa DB thành công
         if ($image && Storage::disk('public')->exists($image)) {

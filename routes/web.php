@@ -68,15 +68,15 @@ Route::middleware(['auth', 'active'])->group(function () {
     // CÁC MODULE DÀNH RIÊNG CHO CUSTOMER (GIỎ HÀNG, TÀI KHOẢN & SỔ ĐỊA CHỈ)
     // ------------------------------------------
     Route::middleware('role:customer')->group(function () {
-        Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-        Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
-        Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.items.update');
-        Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+        Route::get('/cart', [CartController::class, 'index'])->name('cart.index')->block(10, 10);
+        Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store')->block(10, 10);
+        Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.items.update')->block(10, 10);
+        Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy')->block(10, 10);
 
         // Trang thanh toán và đặt hàng COD
-        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
-        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
-        Route::get('/orders/{order}/success', [CheckoutController::class, 'success'])->name('orders.success');
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index')->block(10, 10);
+        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store')->block(10, 10);
+        Route::get('/orders/{order}/success', [CheckoutController::class, 'success'])->name('orders.success')->block(10, 10);
     });
 
     Route::middleware('role:customer')->prefix('account')->name('account.')->group(function () {

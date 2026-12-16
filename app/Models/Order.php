@@ -17,6 +17,13 @@ class Order extends Model
         'note',
     ];
 
+    /**
+     * Ẩn mã băm xác nhận đơn hàng khỏi dữ liệu serialize mặc định.
+     */
+    protected $hidden = [
+        'checkout_token_hash',
+    ];
+
     protected function casts(): array
     {
         return [

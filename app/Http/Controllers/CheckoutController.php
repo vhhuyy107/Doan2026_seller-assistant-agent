@@ -170,6 +170,7 @@ class CheckoutController extends Controller
         $note = isset($validated['note']) && trim($validated['note']) !== ''
             ? trim($validated['note'])
             : null;
+        $tokenHash = hash('sha256', $validated['checkout_token']);
 
         // Xác thực checkout_token thuộc Customer hiện tại
         $sessionConfirmation = $request->session()->get(self::SESSION_CONFIRMATION_KEY);
@@ -187,21 +188,25 @@ class CheckoutController extends Controller
         }
 
         $createdOrder = null;
+        $existingOrderForOwner = null;
         $failure = null;
 
         try {
-            // Thử lại tối đa 3 lần nếu trùng hiếm gặp order_code hoặc deadlock
+            // Thử lại tối đa 3 lần CHỈ khi trùng hiếm gặp order_code hoặc deadlock
             for ($attempt = 1; $attempt <= 3; $attempt++) {
                 try {
                     $createdOrder = null;
+                    $existingOrderForOwner = null;
                     $failure = null;
 
                     DB::transaction(function () use (
                         $userId,
                         $addressId,
                         $note,
+                        $tokenHash,
                         $sessionConfirmation,
                         &$createdOrder,
+                        &$existingOrderForOwner,
                         &$failure
                     ): void {
                         // 1. Khóa User hiện tại trước mọi thao tác giỏ/đơn/tồn kho
@@ -216,6 +221,26 @@ class CheckoutController extends Controller
                                 'route' => 'login',
                                 'message' => 'Tài khoản không còn quyền đặt hàng.',
                             ];
+
+                            return;
+                        }
+
+                        // 2b. Kiểm tra token hash đã được sử dụng tạo đơn trước đó chưa (idempotency)
+                        $existingOrder = Order::query()
+                            ->select(['id', 'user_id'])
+                            ->where('checkout_token_hash', $tokenHash)
+                            ->first();
+
+                        if ($existingOrder !== null) {
+                            if ((int) $existingOrder->user_id === $userId) {
+                                $existingOrderForOwner = $existingOrder;
+                            } else {
+                                $failure = [
+                                    'route' => 'checkout.index',
+                                    'message' => 'Phiên xác nhận đặt hàng không hợp lệ hoặc đã được sử dụng. Vui lòng kiểm tra lại đơn hàng.',
+                                    'forget_token' => true,
+                                ];
+                            }
 
                             return;
                         }
@@ -433,6 +458,7 @@ class CheckoutController extends Controller
                         ]);
                         $order->user_id = $user->id;
                         $order->order_code = $orderCode;
+                        $order->checkout_token_hash = $tokenHash;
                         $order->subtotal = $subtotal;
                         $order->shipping_fee = $shippingFee;
                         $order->total_amount = $totalAmount;
@@ -484,6 +510,26 @@ class CheckoutController extends Controller
 
                     break;
                 } catch (QueryException $e) {
+                    if ($this->isDuplicateCheckoutTokenException($e)) {
+                        // Vi phạm unique checkout_token_hash -> transaction đã rollback, tuyệt đối không retry
+                        $existingOrder = Order::query()
+                            ->select(['id', 'user_id'])
+                            ->where('checkout_token_hash', $tokenHash)
+                            ->first();
+
+                        if ($existingOrder !== null && (int) $existingOrder->user_id === $userId) {
+                            $existingOrderForOwner = $existingOrder;
+                            break;
+                        }
+
+                        $failure = [
+                            'route' => 'checkout.index',
+                            'message' => 'Phiên xác nhận đặt hàng không hợp lệ hoặc đã được sử dụng. Vui lòng kiểm tra lại đơn hàng.',
+                            'forget_token' => true,
+                        ];
+                        break;
+                    }
+
                     if ($this->isDuplicateOrderCodeException($e) && $attempt < 3) {
                         continue;
                     }
@@ -494,13 +540,21 @@ class CheckoutController extends Controller
         } catch (\Throwable $e) {
             Log::error('Lỗi hệ thống khi xử lý đặt hàng COD.', [
                 'user_id' => $userId,
-                'message' => $e->getMessage(),
+                'exception' => get_class($e),
             ]);
 
             return redirect()
                 ->route('checkout.index')
                 ->withInput($request->only(['address_id', 'note']))
                 ->with('error', 'Đã xảy ra lỗi khi xử lý đơn hàng. Vui lòng thử lại sau.');
+        }
+
+        if ($existingOrderForOwner !== null) {
+            $request->session()->forget(self::SESSION_CONFIRMATION_KEY);
+
+            return redirect()
+                ->route('orders.success', $existingOrderForOwner->id)
+                ->with('info', 'Đơn hàng cho phiên xác nhận này đã được ghi nhận trước đó.');
         }
 
         if ($failure !== null) {
@@ -668,10 +722,21 @@ class CheckoutController extends Controller
     }
 
     /**
+     * Phát hiện lỗi trùng khóa duy nhất trên cột checkout_token_hash.
+     */
+    private function isDuplicateCheckoutTokenException(QueryException $e): bool
+    {
+        return str_contains(strtolower($e->getMessage()), 'checkout_token_hash');
+    }
+
+    /**
      * Phát hiện lỗi trùng khóa duy nhất trên cột order_code.
      */
     private function isDuplicateOrderCodeException(QueryException $e): bool
     {
-        return str_contains(strtolower($e->getMessage()), 'order_code');
+        $message = strtolower($e->getMessage());
+
+        return str_contains($message, 'order_code')
+            && !str_contains($message, 'checkout_token_hash');
     }
 }

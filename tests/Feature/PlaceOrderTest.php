@@ -10,8 +10,12 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\Money;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use RuntimeException;
 use Tests\TestCase;
@@ -443,7 +447,9 @@ class PlaceOrderTest extends TestCase
             'quantity' => 2,
         ]);
 
-        // Khi transaction thất bại, token chưa bị đánh dấu hoàn tất -> có thể đặt lại thành công khi hệ thống hết lỗi
+        // Khi transaction thất bại, token chưa bị đánh dấu hoàn tất và không lưu checkout_token_hash vào DB
+        $tokenHash = hash('sha256', $token);
+        $this->assertSame(0, Order::where('checkout_token_hash', $tokenHash)->count());
         $this->assertSame($token, session('checkout_confirmation.token'));
         $this->actingAs($customer)->post(route('checkout.store'), [
             'address_id' => $addr->id,
@@ -452,6 +458,7 @@ class PlaceOrderTest extends TestCase
         ])->assertRedirect();
 
         $this->assertSame(1, Order::count());
+        $this->assertSame(1, Order::where('checkout_token_hash', $tokenHash)->count());
         $this->assertSame(4, $product->fresh()->stock_quantity);
         $this->assertSame(0, CartItem::count());
     }
@@ -579,5 +586,205 @@ class PlaceOrderTest extends TestCase
         $this->actingAs($other)->get(route('orders.success', $order->id))->assertStatus(404);
         $this->actingAs($owner)->get(route('orders.success', 999999))->assertStatus(404);
         $this->actingAs($owner)->get('/orders/abc/success')->assertStatus(404);
+    }
+
+    public function test_database_idempotency_saves_sha256_hash_hides_from_serialization_and_enforces_uniqueness(): void
+    {
+        $customer = $this->customer();
+        $addr = $this->address($customer);
+        $product = $this->product(['stock_quantity' => 10, 'price' => '1500000.00']);
+        $this->addToCart($customer, $product, 1);
+
+        $token = $this->openCheckoutAndGetToken($customer);
+        $expectedHash = hash('sha256', $token);
+
+        $this->actingAs($customer)->post(route('checkout.store'), [
+            'address_id' => $addr->id,
+            'checkout_token' => $token,
+        ])->assertRedirect();
+
+        $order = Order::firstOrFail();
+        $this->assertSame($expectedHash, $order->checkout_token_hash);
+        $this->assertNotSame($token, $order->checkout_token_hash);
+
+        // Không lộ checkout_token_hash trong serialization mặc định và HTML trang thành công
+        $this->assertArrayNotHasKey('checkout_token_hash', $order->toArray());
+        $this->assertStringNotContainsString($expectedHash, $order->toJson());
+        $this->assertStringNotContainsString($token, $order->toJson());
+
+        $this->actingAs($customer)
+            ->get(route('orders.success', $order->id))
+            ->assertStatus(200)
+            ->assertDontSee($expectedHash)
+            ->assertDontSee($token)
+            ->assertDontSee('checkout_token_hash');
+
+        // Ràng buộc UNIQUE ở tầng DB chặn hai đơn hàng có cùng checkout_token_hash
+        $duplicateThrown = false;
+        try {
+            $dup = new Order([
+                'recipient_name' => 'Test Dup',
+                'recipient_phone' => '0901234567',
+                'shipping_address' => '123 Test',
+            ]);
+            $dup->user_id = $customer->id;
+            $dup->order_code = 'DZ-DUP-HASH-001';
+            $dup->checkout_token_hash = $expectedHash;
+            $dup->subtotal = '100000.00';
+            $dup->total_amount = '100000.00';
+            $dup->save();
+        } catch (QueryException $e) {
+            $duplicateThrown = true;
+        }
+        $this->assertTrue($duplicateThrown, 'Hai orders không được phép dùng cùng checkout_token_hash.');
+    }
+
+    public function test_stale_session_replay_with_readded_identical_cart_cannot_create_second_order(): void
+    {
+        $customer = $this->customer();
+        $addr = $this->address($customer);
+        $product = $this->product(['stock_quantity' => 10, 'price' => '2000000.00']);
+        $this->addToCart($customer, $product, 2);
+
+        // Lưu lại checkout_confirmation trước khi đặt hàng (mô phỏng session cũ chưa kịp xóa/ghi đè)
+        $token = $this->openCheckoutAndGetToken($customer);
+        $savedSessionConfirmation = session('checkout_confirmation');
+
+        // Đặt hàng lần 1 thành công
+        $this->actingAs($customer)->post(route('checkout.store'), [
+            'address_id' => $addr->id,
+            'checkout_token' => $token,
+        ])->assertRedirect();
+
+        $firstOrder = Order::firstOrFail();
+        $this->assertSame(1, Order::count());
+        $this->assertSame(8, $product->fresh()->stock_quantity);
+        $this->assertSame(0, CartItem::count());
+
+        // Thêm lại sản phẩm có nội dung giống hệt giỏ cũ vào giỏ hàng
+        $newCartItem = $this->addToCart($customer, $product, 2);
+
+        // Khôi phục lại checkout_confirmation cũ vào session và gửi lại cùng token cũ
+        $replayResponse = $this->actingAs($customer)
+            ->withSession(['checkout_confirmation' => $savedSessionConfirmation])
+            ->post(route('checkout.store'), [
+                'address_id' => $addr->id,
+                'checkout_token' => $token,
+            ]);
+
+        // Chuyển về trang thành công của đơn cũ, tuyệt đối không tạo đơn thứ hai
+        $replayResponse->assertRedirect(route('orders.success', $firstOrder->id));
+        $this->assertSame(1, Order::count());
+        $this->assertSame(8, $product->fresh()->stock_quantity);
+        $this->assertDatabaseHas('cart_items', [
+            'id' => $newCartItem->id,
+            'quantity' => 2,
+        ]);
+
+        // Nếu token hash đã thuộc đơn của Customer khác -> từ chối và không tiết lộ đơn hàng
+        $otherCustomer = $this->customer();
+        $otherAddr = $this->address($otherCustomer);
+        $this->addToCart($otherCustomer, $product, 1);
+        $otherToken = $this->openCheckoutAndGetToken($otherCustomer);
+        $otherHash = hash('sha256', $otherToken);
+
+        // Ép đơn đầu tiên dùng hash của otherToken để mô phỏng xung đột sở hữu ở tầng DB
+        $firstOrder->checkout_token_hash = $otherHash;
+        $firstOrder->save();
+
+        $this->actingAs($otherCustomer)
+            ->post(route('checkout.store'), [
+                'address_id' => $otherAddr->id,
+                'checkout_token' => $otherToken,
+            ])
+            ->assertRedirect(route('checkout.index'))
+            ->assertSessionHas('error');
+
+        $this->assertSame(1, Order::count());
+        $this->assertSame(8, $product->fresh()->stock_quantity);
+    }
+
+    public function test_t18_1_gaps_cart_item_add_remove_cost_price_snapshot_money_bounds_and_lock_timeout(): void
+    {
+        $customer = $this->customer();
+        $addr = $this->address($customer);
+        $p1 = $this->product([
+            'name' => 'Sản phẩm 1',
+            'price' => '1000000.00',
+            'cost_price' => '700000.00',
+            'stock_quantity' => 5,
+        ]);
+        $p2 = $this->product([
+            'name' => 'Sản phẩm 2',
+            'price' => '500000.00',
+            'cost_price' => '300000.00',
+            'stock_quantity' => 5,
+        ]);
+
+        // 1. Thêm một dòng sản phẩm mới sau khi mở checkout -> từ chối
+        $this->addToCart($customer, $p1, 1);
+        $token = $this->openCheckoutAndGetToken($customer);
+        $item2 = $this->addToCart($customer, $p2, 1);
+
+        $this->actingAs($customer)
+            ->post(route('checkout.store'), ['address_id' => $addr->id, 'checkout_token' => $token])
+            ->assertRedirect(route('checkout.index'))
+            ->assertSessionHas('error');
+        $this->assertSame(0, Order::count());
+        $this->assertSame(5, $p1->fresh()->stock_quantity);
+        $this->assertSame(5, $p2->fresh()->stock_quantity);
+
+        // 2. Xóa một dòng sản phẩm sau khi mở checkout -> từ chối
+        $token = $this->openCheckoutAndGetToken($customer);
+        $item2->delete();
+
+        $this->actingAs($customer)
+            ->post(route('checkout.store'), ['address_id' => $addr->id, 'checkout_token' => $token])
+            ->assertRedirect(route('checkout.index'))
+            ->assertSessionHas('error');
+        $this->assertSame(0, Order::count());
+        $this->assertSame(5, $p1->fresh()->stock_quantity);
+
+        // 3. Đặt thành công, sau đó đổi cost_price trên Product gốc -> OrderItem vẫn giữ snapshot cost_price cũ
+        $token = $this->openCheckoutAndGetToken($customer);
+        $this->actingAs($customer)
+            ->post(route('checkout.store'), ['address_id' => $addr->id, 'checkout_token' => $token])
+            ->assertRedirect();
+
+        $orderItem = OrderItem::firstOrFail();
+        $p1->update(['cost_price' => '950000.00', 'price' => '1800000.00']);
+        $orderItem->refresh();
+        $this->assertSame('700000.00', $orderItem->cost_price);
+        $this->assertSame('1000000.00', $orderItem->price);
+
+        // 4. Kiểm tra Money::fitsDecimal15 trực tiếp bằng chuỗi decimal ở ngưỡng chính xác
+        $this->assertTrue(Money::fitsDecimal15('9999999999999.99'));
+        $this->assertFalse(Money::fitsDecimal15('10000000000000.00'));
+        $this->assertFalse(Money::fitsDecimal15('-0.01'));
+        $this->assertFalse(Money::fitsDecimal15(bcmul('5000000000000.00', '2', 2)));
+        $this->assertFalse(Money::fitsDecimal15(bcadd('9999999999999.99', '0.01', 2)));
+
+        // 5. Kiểm tra xử lý LockTimeoutException khi session blocking hết thời gian chờ -> HTTP 423 thân thiện, không lộ stack trace
+        $route = Route::getRoutes()->getByName('checkout.store');
+        $originalWait = $route->waitsFor();
+        $route->block(1, 0);
+
+        $sessionId = session()->getId();
+        $lock = Cache::lock('session:' . $sessionId, 5);
+        $this->assertTrue($lock->get());
+
+        try {
+            $timeoutResponse = $this->actingAs($customer)
+                ->withCookie(config('session.cookie'), $sessionId)
+                ->post(route('checkout.store'), ['address_id' => $addr->id, 'checkout_token' => $token]);
+
+            $timeoutResponse->assertStatus(423)
+                ->assertSee('Yêu cầu trước đó đang được xử lý')
+                ->assertDontSee('LockTimeoutException')
+                ->assertDontSee('Stack trace');
+        } finally {
+            $lock->release();
+            $route->block(10, $originalWait);
+        }
     }
 }

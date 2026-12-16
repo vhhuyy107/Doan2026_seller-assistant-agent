@@ -149,6 +149,7 @@ class OrderFoundationTest extends TestCase
         $order = new Order([
             'user_id' => $attacker->id,
             'order_code' => 'HACKED-001',
+            'checkout_token_hash' => hash('sha256', 'spoofed-token'),
             'recipient_name' => 'Người nhận hợp lệ',
             'recipient_phone' => '0909998887',
             'shipping_address' => '456 Lê Lợi, Quận 1, TP.HCM',
@@ -173,6 +174,7 @@ class OrderFoundationTest extends TestCase
 
         $this->assertNull($order->user_id);
         $this->assertNull($order->order_code);
+        $this->assertNull($order->checkout_token_hash);
         $this->assertNull($order->subtotal);
         $this->assertNull($order->total_amount);
         $this->assertNull($order->payment_status);

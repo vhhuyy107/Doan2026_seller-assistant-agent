@@ -73,8 +73,10 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.items.update');
         Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy');
 
-        // Trang thanh toán (chỉ xem, chưa có xử lý đặt hàng)
+        // Trang thanh toán và đặt hàng COD
         Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+        Route::get('/orders/{order}/success', [CheckoutController::class, 'success'])->name('orders.success');
     });
 
     Route::middleware('role:customer')->prefix('account')->name('account.')->group(function () {

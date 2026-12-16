@@ -1844,3 +1844,41 @@ html {
 .dz-checkout-item-name {
     overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   T18 — Trang đặt hàng thành công (Order Success)
+   ========================================================================== */
+.dz-success-wrap {
+    max-width: 660px;
+}
+
+.dz-success-card {
+    background: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: 12px;
+    padding: 1.75rem 1.5rem;
+}
+
+.dz-success-icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: var(--dz-success-bg);
+    color: var(--dz-success-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.dz-success-box {
+    background: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+.dz-success-address {
+    max-width: 360px;
+    overflow-wrap: anywhere;
+}

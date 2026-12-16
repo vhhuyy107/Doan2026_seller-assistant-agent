@@ -177,9 +177,11 @@ class CheckoutTest extends TestCase
             ->assertDontSee('Chuyển khoản')
             ->assertDontSee('Ví điện tử');
 
-        // Nút Đặt hàng bị vô hiệu hóa, không có form gửi đơn
+        // Nút Đặt hàng khả dụng trong form POST checkout khi đã có địa chỉ và có checkout_token
         $html = $response->getContent();
-        $this->assertMatchesRegularExpression('/<button[^>]*disabled[^>]*>\s*Đặt hàng\s*<\/button>/u', $html);
+        $this->assertMatchesRegularExpression('/<button[^>]*type="submit"[^>]*>\s*Đặt hàng\s*<\/button>/u', $html);
+        $this->assertDoesNotMatchRegularExpression('/<button[^>]*disabled[^>]*>\s*Đặt hàng\s*<\/button>/u', $html);
+        $this->assertStringContainsString('name="checkout_token"', $html);
         $this->assertSame(1, substr_count($html, 'name="payment_method"'));
 
         // Dữ liệu truyền ra view không chứa cost_price
@@ -289,11 +291,13 @@ class CheckoutTest extends TestCase
         $customer = $this->customer();
         $this->addToCart($customer, $this->product());
 
-        $this->actingAs($customer)->get(route('checkout.index'))
+        $response = $this->actingAs($customer)->get(route('checkout.index'))
             ->assertStatus(200)
             ->assertSee('Bạn chưa có địa chỉ nhận hàng')
             ->assertSee('Vui lòng thêm địa chỉ nhận hàng trước khi đặt hàng.')
             ->assertSee(route('account.addresses.index'), false);
+
+        $this->assertMatchesRegularExpression('/<button[^>]*disabled[^>]*>\s*Đặt hàng\s*<\/button>/u', $response->getContent());
     }
 
     public function test_visiting_checkout_does_not_create_orders_change_stock_or_cart(): void
@@ -311,10 +315,6 @@ class CheckoutTest extends TestCase
         $this->assertSame(7, $product->fresh()->stock_quantity);
         $this->assertSame(2, $item->fresh()->quantity);
         $this->assertDatabaseCount('cart_items', 1);
-
-        // Không có route POST /checkout
-        $this->actingAs($customer)->post('/checkout')->assertStatus(405);
-        $this->assertSame(0, Order::count());
     }
 
     public function test_cart_page_checkout_button_depends_on_cart_validity(): void

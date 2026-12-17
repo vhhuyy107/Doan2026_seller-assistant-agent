@@ -104,11 +104,16 @@
             </div>
 
             <div class="d-flex flex-column flex-sm-row gap-2">
-                <a href="{{ route('shop.products.index') }}" class="dz-btn-primary dz-detail-cart-btn flex-grow-1">
+                <a href="{{ route('account.orders.show', $order->id) }}" class="dz-btn-primary dz-detail-cart-btn flex-grow-1">
+                    Xem chi tiết đơn hàng
+                </a>
+                <a href="{{ route('shop.products.index') }}" class="dz-btn-secondary dz-detail-cart-btn flex-grow-1">
                     Tiếp tục mua sắm
                 </a>
-                <a href="{{ route('shop.index') }}" class="dz-btn-secondary dz-detail-cart-btn flex-grow-1">
-                    Về trang chủ
+            </div>
+            <div class="text-center mt-3">
+                <a href="{{ route('account.orders.index') }}" class="small fw-semibold text-decoration-none dz-checkout-phone">
+                    <i class="bi bi-receipt me-1" aria-hidden="true"></i>Đơn hàng của tôi
                 </a>
             </div>
         </section>

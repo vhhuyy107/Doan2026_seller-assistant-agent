@@ -124,6 +124,11 @@
                                                 <i class="bi bi-geo-alt me-2"></i>Địa chỉ giao hàng
                                             </a>
                                         </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('account.orders.index') }}">
+                                                <i class="bi bi-receipt me-2"></i>Đơn hàng của tôi
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
                             @else
@@ -311,6 +316,10 @@
                         <a href="{{ route('account.addresses.index') }}"
                            class="dz-offcanvas-link {{ request()->routeIs('account.addresses.*') ? 'is-active' : '' }}">
                             <span><i class="bi bi-geo-alt me-2"></i>Địa chỉ giao hàng</span>
+                        </a>
+                        <a href="{{ route('account.orders.index') }}"
+                           class="dz-offcanvas-link {{ request()->routeIs('account.orders.*') ? 'is-active' : '' }}">
+                            <span><i class="bi bi-receipt me-2"></i>Đơn hàng của tôi</span>
                         </a>
                     @endif
 

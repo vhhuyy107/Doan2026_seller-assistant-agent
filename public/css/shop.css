@@ -1882,3 +1882,255 @@ html {
     max-width: 360px;
     overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   T19 — Lịch sử và Chi tiết đơn hàng khách hàng (Orders)
+   ========================================================================== */
+.dz-order-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--dz-border);
+    background-color: var(--dz-surface);
+    color: var(--dz-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dz-order-tab:hover {
+    background-color: var(--dz-surface-secondary);
+    color: var(--dz-text);
+}
+
+.dz-order-tab.is-active {
+    background-color: var(--dz-primary);
+    border-color: var(--dz-primary);
+    color: #ffffff;
+}
+
+.dz-order-filter-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.875rem;
+}
+
+.dz-order-card {
+    background: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.dz-order-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--dz-surface-secondary);
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-order-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .dz-order-card-body {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.dz-order-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .dz-order-card-foot {
+        justify-content: flex-end;
+        flex-shrink: 0;
+    }
+}
+
+.dz-order-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    background: var(--dz-surface-secondary);
+    border: 1px solid var(--dz-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dz-order-code,
+.dz-order-summary-name,
+.dz-order-wrap-text {
+    overflow-wrap: anywhere;
+}
+
+.dz-order-total {
+    font-size: 1.1rem;
+    color: var(--dz-primary);
+}
+
+.dz-order-detail-btn {
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+}
+
+.dz-order-badge,
+.dz-pay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    line-height: 1.3;
+}
+
+.dz-order-badge.is-pending {
+    background-color: #fef3c7;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.dz-order-badge.is-confirmed {
+    background-color: #e0f2fe;
+    border-color: #bae6fd;
+    color: #0369a1;
+}
+
+.dz-order-badge.is-shipping {
+    background-color: var(--dz-primary-soft);
+    border-color: #b2e2e7;
+    color: var(--dz-on-primary-soft);
+}
+
+.dz-order-badge.is-completed {
+    background-color: var(--dz-success-bg);
+    border-color: #bbf7d0;
+    color: var(--dz-success-text);
+}
+
+.dz-order-badge.is-cancelled {
+    background-color: var(--dz-error-bg);
+    border-color: #fecaca;
+    color: var(--dz-error-text);
+}
+
+.dz-pay-badge.is-unpaid {
+    background-color: var(--dz-surface);
+    border-color: var(--dz-border);
+    color: var(--dz-text-muted);
+}
+
+.dz-pay-badge.is-paid {
+    background-color: var(--dz-success-bg);
+    border-color: #bbf7d0;
+    color: var(--dz-success-text);
+}
+
+.dz-pay-badge.is-refund {
+    background-color: #f3e8ff;
+    border-color: #e9d5ff;
+    color: #6b21a8;
+}
+
+.dz-order-timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .dz-order-timeline {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+.dz-order-step {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--dz-text-muted);
+}
+
+.dz-order-step.is-reached {
+    color: var(--dz-text);
+}
+
+.dz-order-step.is-current {
+    color: var(--dz-primary);
+}
+
+.dz-order-step-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--dz-border);
+    background: var(--dz-surface-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.dz-order-step.is-reached .dz-order-step-dot {
+    background: var(--dz-primary);
+    border-color: var(--dz-primary);
+    color: #ffffff;
+}
+
+.dz-order-step-time {
+    font-size: 0.75rem;
+    color: var(--dz-text-muted);
+}
+
+.dz-order-cancelled-box {
+    background: var(--dz-error-bg);
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: var(--dz-error-text);
+}
+
+.dz-order-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.dz-order-detail-item + .dz-order-detail-item {
+    border-top: 1px solid var(--dz-border);
+}
+
+@media (min-width: 576px) {
+    .dz-order-detail-item {
+        flex-direction: row;
+        align-items: center;
+    }
+}

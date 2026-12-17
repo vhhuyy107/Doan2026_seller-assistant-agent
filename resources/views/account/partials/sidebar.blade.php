@@ -12,13 +12,11 @@
             <span>Địa chỉ giao hàng</span>
         </a>
 
-        <span class="dz-account-nav-link is-disabled"
-              aria-disabled="true"
-              title="Chức năng quản lý đơn hàng sẽ triển khai ở giai đoạn tiếp theo">
+        <a href="{{ route('account.orders.index') }}"
+           class="dz-account-nav-link {{ request()->routeIs('account.orders.*') ? 'is-active' : '' }}">
             <i class="bi bi-receipt" aria-hidden="true"></i>
             <span>Đơn hàng của tôi</span>
-            <span class="dz-badge-muted ms-auto">Sắp ra mắt</span>
-        </span>
+        </a>
     </nav>
 
     <hr class="my-2">

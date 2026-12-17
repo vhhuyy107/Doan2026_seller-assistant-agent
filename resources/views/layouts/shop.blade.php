@@ -67,11 +67,16 @@
                 </div>
 
                 <!-- Nhóm phải Desktop: Ô tìm kiếm co giãn + Tài khoản + Giỏ hàng -->
+                @php
+                    $headerProductQuery = request()->routeIs('shop.products.index') && is_string(request('q'))
+                        ? trim(request('q'))
+                        : '';
+                @endphp
                 <div class="dz-header-right d-none d-lg-flex">
                     <form method="GET" action="{{ route('shop.products.index') }}" class="dz-search-wrap" role="search">
                         <input type="search"
                                name="q"
-                               value="{{ is_string(request('q')) ? trim(request('q')) : '' }}"
+                               value="{{ $headerProductQuery }}"
                                maxlength="255"
                                class="dz-search-input"
                                placeholder="Bạn đang tìm sản phẩm gì?"
@@ -223,7 +228,7 @@
                 <form method="GET" action="{{ route('shop.products.index') }}" class="dz-search-wrap" role="search">
                     <input type="search"
                            name="q"
-                           value="{{ is_string(request('q')) ? trim(request('q')) : '' }}"
+                           value="{{ $headerProductQuery }}"
                            maxlength="255"
                            class="dz-search-input"
                            placeholder="Bạn đang tìm sản phẩm gì?"

@@ -157,13 +157,13 @@
                                         </div>
                                     @endif
                                 </div>
-                                <div class="flex-grow-1 min-w-0">
+                                <div class="dz-checkout-item-body flex-grow-1 min-w-0">
                                     <div class="fw-semibold text-dark dz-checkout-item-name">{{ $product->name }}</div>
-                                    <div class="small dz-text-muted">
+                                    <div class="small dz-text-muted dz-checkout-item-meta">
                                         Số lượng: {{ $row['item']->quantity }} × {{ $row['unit_price_formatted'] }}
                                     </div>
                                 </div>
-                                <div class="fw-bold text-dark text-end tabular-nums flex-shrink-0">
+                                <div class="dz-checkout-item-total fw-bold text-dark tabular-nums">
                                     {{ $row['line_total_formatted'] }}
                                 </div>
                             </article>
@@ -185,7 +185,7 @@
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top">
                         <span class="fw-semibold text-dark">Tổng thanh toán</span>
                         <span class="dz-cart-total-value tabular-nums">{{ $totalAmountFormatted }}</span>
                     </div>

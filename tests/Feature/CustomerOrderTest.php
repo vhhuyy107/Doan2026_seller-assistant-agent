@@ -473,4 +473,44 @@ class CustomerOrderTest extends TestCase
             $profileResponse->getContent()
         );
     }
+
+    public function test_order_search_keyword_does_not_leak_into_header_product_search_inputs(): void
+    {
+        $customer = $this->customer();
+        $order = $this->createOrder($customer, ['order_code' => 'DZ-20261217-SEARCH1']);
+        $this->addOrderItem($order, $this->product(['name' => 'iPhone 15 Pro']));
+
+        // 1. Khi tìm kiếm mã đơn hàng tại /account/orders?q=...
+        $orderHtml = $this->actingAs($customer)
+            ->get(route('account.orders.index', ['q' => 'DZ-20261217-SEARCH1']))
+            ->assertStatus(200)
+            ->assertSee('DZ-20261217-SEARCH1')
+            ->getContent();
+
+        // Ô tìm đơn hàng giữ đúng từ khóa tìm đơn
+        $this->assertMatchesRegularExpression(
+            '/<input[^>]*id="dz-order-search-q"[^>]*value="DZ-20261217-SEARCH1"[^>]*>/u',
+            $orderHtml
+        );
+
+        // Cả 2 ô tìm kiếm sản phẩm trên header (Desktop & Mobile) đều rỗng, không nhận từ khóa tìm đơn
+        preg_match_all('/<input[^>]*aria-label="Tìm kiếm sản phẩm"[^>]*>/u', $orderHtml, $headerInputs);
+        $this->assertCount(2, $headerInputs[0]);
+        foreach ($headerInputs[0] as $inputTag) {
+            $this->assertStringContainsString('value=""', $inputTag);
+            $this->assertStringNotContainsString('DZ-20261217-SEARCH1', $inputTag);
+        }
+
+        // 2. Khi tìm kiếm sản phẩm tại /shop/products?q=iPhone, cả 2 ô tìm sản phẩm trên header giữ đúng từ khóa
+        $productHtml = $this->actingAs($customer)
+            ->get(route('shop.products.index', ['q' => 'iPhone']))
+            ->assertStatus(200)
+            ->getContent();
+
+        preg_match_all('/<input[^>]*aria-label="Tìm kiếm sản phẩm"[^>]*>/u', $productHtml, $productHeaderInputs);
+        $this->assertCount(2, $productHeaderInputs[0]);
+        foreach ($productHeaderInputs[0] as $inputTag) {
+            $this->assertStringContainsString('value="iPhone"', $inputTag);
+        }
+    }
 }
